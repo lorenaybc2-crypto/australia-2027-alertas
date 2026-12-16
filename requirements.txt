@@ -1,1 +1,1 @@
-requests
+parallel-web
