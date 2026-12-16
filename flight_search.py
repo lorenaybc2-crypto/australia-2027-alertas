@@ -1,64 +1,38 @@
 
 import os
-import requests
+from parallel import Parallel
 
-API_URL = "https://api.parallel.ai/v1/flights/search"
+client = Parallel(api_key=os.environ["PARALLEL_API_KEY"])
 
 def buscar_vuelos():
-    api_key = os.environ["PARALLEL_API_KEY"]
+    print("Consultando vuelos a Australia...")
 
-    parametros = {
-        "origins": ["ALC", "MAD"],
-        "destinations": ["SYD", "CNS"],
-        "departure_date": "2027-08-01",
-        "adults": 2,
-        "cabin": "economy",
-        "currency": "EUR",
-        "max_duration_minutes": 1800,
-        "sort": "price",
-        "advanced_settings": {
-            "max_results": 10
-        }
-    }
-
-    respuesta = requests.post(
-        API_URL,
-        headers={
-            "x-api-key": api_key,
-            "Content-Type": "application/json"
-        },
-        json=parametros,
-        timeout=90
+    resultados = client.flights.search(
+        origins=["ALC", "MAD"],
+        destinations=["SYD", "CNS"],
+        departure_date="2027-08-01",
+        adults=2,
+        sort="price",
+        advanced_settings={"max_results": 10}
     )
 
-    respuesta.raise_for_status()
-    datos = respuesta.json()
+    vuelos = resultados.results
 
-    resultados = datos.get("results", [])
+    print(f"Vuelos encontrados: {len(vuelos)}")
 
-    print(f"Resultados encontrados: {len(resultados)}")
+    for i, vuelo in enumerate(vuelos, 1):
+        tramo = vuelo.outbound
 
-    for numero, vuelo in enumerate(resultados, 1):
-        tramo = vuelo["outbound"]
+        print(f"\nOPCIÓN {i}")
+        print(f"Precio para dos: {vuelo.price}")
+        print(f"Origen: {tramo.departure_airport}")
+        print(f"Destino: {tramo.arrival_airport}")
+        print(f"Duración: {tramo.duration_minutes} minutos")
+        print(f"Escalas: {tramo.stops}")
+        print(f"Enlace: {vuelo.url}")
 
-        print("-" * 50)
-        print(f"OPCIÓN {numero}")
-        print(
-            f"Ruta: {tramo.get('departure_airport')} "
-            f"-> {tramo.get('arrival_airport')}"
-        )
-        print(f"Salida: {tramo.get('departure_time')}")
-        print(f"Llegada: {tramo.get('arrival_time')}")
-        print(f"Duración: {tramo.get('duration_minutes')} minutos")
-        print(f"Escalas: {tramo.get('stops')}")
-
-        precio = vuelo.get("price")
-        print(f"Precio total para dos: {precio} EUR"
-              if precio is not None else "Precio no disponible")
-
-        print(f"Reserva: {vuelo.get('url')}")
+        if tramo.duration_minutes > 1800:
+            print("DESCARTADO: supera las 30 horas")
 
 if __name__ == "__main__":
     buscar_vuelos()
-
-
