@@ -74,7 +74,8 @@ def main():
     for day in return_dates:
         tasks.append((["SYD", "CNS"], ["ALC", "MAD"], day, "REGRESO"))
     for day in domestic_dates:
-        tasks.append((["SYD", "CNS"], ["CNS", "SYD"], day, "INTERNO"))
+        tasks.append((["SYD"], ["CNS"], day, "INTERNO"))
+        tasks.append((["CNS"], ["SYD"], day, "INTERNO"))
 
     print(f"Consultas previstas: {len(tasks)}")
     all_flights = {"IDA": [], "REGRESO": [], "INTERNO": []}
