@@ -1,48 +1,64 @@
 
 import os
-import json
-from datetime import date
-from parallel import Parallel
+import requests
 
-client = Parallel(api_key=os.environ["PARALLEL_API_KEY"])
+API_URL = "https://api.parallel.ai/v1/flights/search"
 
-# Configuración del viaje
-ORIGINS = ["ALC", "MAD"]
-AUSTRALIA = ["SYD", "CNS"]
-ADULTS = 2
+def buscar_vuelos():
+    api_key = os.environ["PARALLEL_API_KEY"]
 
-def search_route(origin, destination, departure):
-    response = client.flights.search(
-        origins=[origin],
-        destinations=[destination],
-        departure_date=departure,
-        adults=ADULTS,
-        sort="price",
-        advanced_settings={"max_results": 10}
+    parametros = {
+        "origins": ["ALC", "MAD"],
+        "destinations": ["SYD", "CNS"],
+        "departure_date": "2027-08-01",
+        "adults": 2,
+        "cabin": "economy",
+        "currency": "EUR",
+        "max_duration_minutes": 1800,
+        "sort": "price",
+        "advanced_settings": {
+            "max_results": 10
+        }
+    }
+
+    respuesta = requests.post(
+        API_URL,
+        headers={
+            "x-api-key": api_key,
+            "Content-Type": "application/json"
+        },
+        json=parametros,
+        timeout=90
     )
 
-    results = []
+    respuesta.raise_for_status()
+    datos = respuesta.json()
 
-    for flight in response.results:
-        outbound = flight.outbound
+    resultados = datos.get("results", [])
 
-        if outbound.duration_minutes > 1800:
-            continue
+    print(f"Resultados encontrados: {len(resultados)}")
 
-        results.append({
-            "origin": origin,
-            "destination": destination,
-            "date": departure,
-            "price": flight.price,
-            "duration_minutes": outbound.duration_minutes,
-            "stops": outbound.stops,
-            "url": flight.url
-        })
+    for numero, vuelo in enumerate(resultados, 1):
+        tramo = vuelo["outbound"]
 
-    return results
+        print("-" * 50)
+        print(f"OPCIÓN {numero}")
+        print(
+            f"Ruta: {tramo.get('departure_airport')} "
+            f"-> {tramo.get('arrival_airport')}"
+        )
+        print(f"Salida: {tramo.get('departure_time')}")
+        print(f"Llegada: {tramo.get('arrival_time')}")
+        print(f"Duración: {tramo.get('duration_minutes')} minutos")
+        print(f"Escalas: {tramo.get('stops')}")
+
+        precio = vuelo.get("price")
+        print(f"Precio total para dos: {precio} EUR"
+              if precio is not None else "Precio no disponible")
+
+        print(f"Reserva: {vuelo.get('url')}")
 
 if __name__ == "__main__":
-    print("Buscador Australia 2027 preparado.")
-    print("Orígenes:", ORIGINS)
-    print("Destinos:", AUSTRALIA)
-    print("Pasajeros:", ADULTS)
+    buscar_vuelos()
+
+
