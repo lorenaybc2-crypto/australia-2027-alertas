@@ -1,0 +1,67 @@
+name: Rastreo diario de vuelos
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # todos los días ≈ 07:17 (invierno) / 08:17 (verano) hora de Madrid
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Qué hacer"
+        type: choice
+        default: consulta
+        options: [consulta, prueba-telegram]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rastreo
+  cancel-in-progress: false
+
+jobs:
+  rastreo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tracker/requirements.txt
+      - run: pip install -r tracker/requirements.txt
+
+      - name: Prueba de Telegram
+        if: github.event.inputs.modo == 'prueba-telegram'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python tracker/track.py --test-telegram
+
+      - name: Consultar precios y avisar
+        if: github.event.inputs.modo != 'prueba-telegram'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python tracker/track.py
+
+      - name: Guardar datos
+        if: github.event.inputs.modo != 'prueba-telegram'
+        run: |
+          git config user.name "rastreador-vuelos"
+          git config user.email "rastreador@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Precios $(date -u +%F)"
+          git push
+
+      - name: Avisar si el rastreador falla
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Australia 2027: el rastreador diario ha fallado. Revisa GitHub → Actions." > /dev/null || true
