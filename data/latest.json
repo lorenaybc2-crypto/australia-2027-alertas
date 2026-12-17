@@ -1,0 +1,74 @@
+{
+ "semilla": true,
+ "actualizado": "2026-12-16T12:00+01:00",
+ "consultas": 0,
+ "fallos": 0,
+ "recomendada": {
+  "clave": null,
+  "nombre": "Sídney primero",
+  "ruta": "A",
+  "dias": 10,
+  "noches": 6,
+  "vuelos": 1662,
+  "total": 2172,
+  "total_viaje": 2688,
+  "minutos": null,
+  "texto": [
+   "MAD→SYD 2 ago 21:50→4 ago 06:10 (24h20) · Etihad · 769 €",
+   "SYD→CNS 7 ago 08:10 · Virgin · 101 € +30 maleta",
+   "CNS→MAD 10 ago 18:00→11 ago 09:05 (23h05) · Singapore · 762 €"
+  ],
+  "tramos": []
+ },
+ "mas_barata": {
+  "clave": null,
+  "nombre": "Cairns primero",
+  "ruta": "B",
+  "dias": 10,
+  "noches": 6,
+  "vuelos": 1573,
+  "total": 2083,
+  "total_viaje": 2598,
+  "minutos": null,
+  "texto": [
+   "MAD→CNS 2 ago 22:10→4 ago 11:50 (29h40) · Emirates/Qantas · 1.025 €",
+   "CNS→SYD 16:35 · Virgin · 131 € +30 maleta",
+   "SYD→MAD 10 ago · China Southern · 417 €"
+  ],
+  "tramos": []
+ },
+ "top": [],
+ "minimos": {
+  "MAD-SYD": {
+   "2027-08-01": 945,
+   "2027-08-02": 769,
+   "2027-08-03": 769,
+   "2027-08-04": 891
+  },
+  "MAD-CNS": {
+   "2027-08-01": 1025,
+   "2027-08-02": 1025,
+   "2027-08-03": 957,
+   "2027-08-04": 1103
+  },
+  "CNS-MAD": {
+   "2027-08-10": 762,
+   "2027-08-11": null,
+   "2027-08-12": 927,
+   "2027-08-13": 928,
+   "2027-08-14": 1008,
+   "2027-08-15": 930
+  },
+  "SYD-MAD": {
+   "2027-08-10": 417,
+   "2027-08-11": 866,
+   "2027-08-12": 866,
+   "2027-08-13": 805,
+   "2027-08-14": 960,
+   "2027-08-15": 477
+  }
+ },
+ "legs": {},
+ "motivos_alerta": [],
+ "alerta_enviada": false
+}

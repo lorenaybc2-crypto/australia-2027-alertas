@@ -1,0 +1,20 @@
+{
+  "_ayuda": "Parámetros del rastreador diario. Edítalos en GitHub (icono del lápiz) y guarda: la próxima consulta los usará.",
+  "viajeros": 2,
+  "ida": { "desde": "2027-08-01", "hasta": "2027-08-04" },
+  "vuelta": { "desde": "2027-08-10", "hasta": "2027-08-15" },
+  "dias_minimos": 10,
+  "dias_maximos": 14,
+  "noches_minimas_por_ciudad": 2,
+  "extra_por_menos_horas_eur": 100,
+  "max_horas_por_trayecto": 30,
+  "maleta_vuelo_interno_eur": 30,
+  "estancia_por_noche_eur": 85,
+  "gastos_destino_y_fijos_eur": 1025,
+  "limite_por_persona_eur": 3800,
+  "alerta_porcentaje": 5,
+  "alerta_euros": 50,
+  "avisar_si_falla_la_consulta": true,
+  "fuentes": ["google", "parallel", "serpapi"],
+  "url_app": "https://lorenaybc2-crypto.github.io/australia-2027-alertas/"
+}

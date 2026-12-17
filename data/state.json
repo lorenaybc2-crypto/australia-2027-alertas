@@ -1,0 +1,37 @@
+{
+ "fecha": "2026-12-16",
+ "recomendada": {
+  "clave": null,
+  "nombre": "Sídney primero",
+  "ruta": "A",
+  "dias": 10,
+  "noches": 6,
+  "vuelos": 1662,
+  "total": 2172,
+  "total_viaje": 2688,
+  "minutos": null,
+  "texto": [
+   "MAD→SYD 2 ago 21:50→4 ago 06:10 (24h20) · Etihad · 769 €",
+   "SYD→CNS 7 ago 08:10 · Virgin · 101 € +30 maleta",
+   "CNS→MAD 10 ago 18:00→11 ago 09:05 (23h05) · Singapore · 762 €"
+  ],
+  "tramos": []
+ },
+ "mas_barata": {
+  "clave": null,
+  "nombre": "Cairns primero",
+  "ruta": "B",
+  "dias": 10,
+  "noches": 6,
+  "vuelos": 1573,
+  "total": 2083,
+  "total_viaje": 2598,
+  "minutos": null,
+  "texto": [
+   "MAD→CNS 2 ago 22:10→4 ago 11:50 (29h40) · Emirates/Qantas · 1.025 €",
+   "CNS→SYD 16:35 · Virgin · 131 € +30 maleta",
+   "SYD→MAD 10 ago · China Southern · 417 €"
+  ],
+  "tramos": []
+ }
+}
