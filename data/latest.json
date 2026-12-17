@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T10:30+01:00",
+ "actualizado": "2026-12-17T10:31+01:00",
  "consultas": 46,
  "fallos": 0,
  "recomendada": {
@@ -872,7 +872,7 @@
  ],
  "minimos": {
   "MAD-SYD": {
-   "2027-08-01": 964,
+   "2027-08-01": null,
    "2027-08-02": 768,
    "2027-08-03": 768,
    "2027-08-04": 891
@@ -934,77 +934,10 @@
   "MAD-SYD": {
    "2027-08-01": {
     "status": "ok",
-    "source": "Parallel",
-    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20MAD%20on%202027-08-01%20oneway&curr=EUR&hl=es",
-    "descartados_30h": 6,
-    "options": [
-     {
-      "price": 964,
-      "airlines": "Qantas",
-      "dep": "2027-08-01T15:25",
-      "arr": "2027-08-02T22:05",
-      "dur": 1360,
-      "stops": 1,
-      "via": [
-       "DXB"
-      ],
-      "book": "https://www.qantas.com",
-      "leg": "MAD-SYD"
-     },
-     {
-      "price": 964,
-      "airlines": "Qantas",
-      "dep": "2027-08-01T22:10",
-      "arr": "2027-08-03T06:05",
-      "dur": 1435,
-      "stops": 1,
-      "via": [
-       "DXB"
-      ],
-      "book": "https://www.qantas.com",
-      "leg": "MAD-SYD"
-     },
-     {
-      "price": 1091,
-      "airlines": "Qatar Airways",
-      "dep": "2027-08-01T22:55",
-      "arr": "2027-08-03T06:25",
-      "dur": 1410,
-      "stops": 1,
-      "via": [
-       "DOH"
-      ],
-      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-01&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
-      "leg": "MAD-SYD"
-     },
-     {
-      "price": 1091,
-      "airlines": "Qatar Airways",
-      "dep": "2027-08-01T09:05",
-      "arr": "2027-08-02T17:05",
-      "dur": 1440,
-      "stops": 1,
-      "via": [
-       "DOH"
-      ],
-      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-01&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
-      "leg": "MAD-SYD"
-     },
-     {
-      "price": 1109,
-      "airlines": "Malaysia Airlines",
-      "dep": "2027-08-01T22:55",
-      "arr": "2027-08-03T10:00",
-      "dur": 1625,
-      "stops": 2,
-      "via": [
-       "DOH",
-       "KUL"
-      ],
-      "book": "https://www.malaysiaairlines.com",
-      "leg": "MAD-SYD"
-     }
-    ]
+    "source": "Google Flights",
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDFqBRIDTUFEcgUSA1NZREIBAUgBmAEC&hl=es&curr=EUR",
+    "descartados_30h": 0,
+    "options": []
    },
    "2027-08-02": {
     "status": "ok",
@@ -3854,8 +3787,6 @@
    }
   }
  },
- "motivos_alerta": [
-  "MÁS BARATA: 2.083 € → 2.133 € por persona (+50 €, +2,4 %)"
- ],
- "alerta_enviada": true
+ "motivos_alerta": [],
+ "alerta_enviada": false
 }
