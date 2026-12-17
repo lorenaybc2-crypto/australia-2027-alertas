@@ -1,74 +1,3861 @@
 {
- "semilla": true,
- "actualizado": "2026-12-16T12:00+01:00",
- "consultas": 0,
+ "actualizado": "2026-12-17T10:30+01:00",
+ "consultas": 46,
  "fallos": 0,
  "recomendada": {
-  "clave": null,
+  "clave": "MAD-SYD@2027-08-02T21:50@Etihad|SYD-CNS@2027-08-07T19:15@Jetstar|CNS-MAD@2027-08-10T18:00@Singapore Airlines",
   "nombre": "Sídney primero",
   "ruta": "A",
   "dias": 10,
   "noches": 6,
-  "vuelos": 1662,
-  "total": 2172,
-  "total_viaje": 2688,
-  "minutos": null,
-  "texto": [
-   "MAD→SYD 2 ago 21:50→4 ago 06:10 (24h20) · Etihad · 769 €",
-   "SYD→CNS 7 ago 08:10 · Virgin · 101 € +30 maleta",
-   "CNS→MAD 10 ago 18:00→11 ago 09:05 (23h05) · Singapore · 762 €"
-  ],
-  "tramos": []
+  "vuelos": 1679,
+  "total": 2189,
+  "minutos": 3035,
+  "total_viaje": 2704,
+  "tramos": [
+   {
+    "price": 768,
+    "airlines": "Etihad",
+    "dep": "2027-08-02T21:50",
+    "arr": "2027-08-04T06:10",
+    "dur": 1460,
+    "stops": 1,
+    "via": [
+     "AUH"
+    ],
+    "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+    "leg": "MAD-SYD"
+   },
+   {
+    "price": 87,
+    "airlines": "Jetstar",
+    "dep": "2027-08-07T19:15",
+    "arr": "2027-08-07T22:25",
+    "dur": 190,
+    "stops": 0,
+    "via": [],
+    "book": "https://www.jetstar.com",
+    "leg": "SYD-CNS"
+   },
+   {
+    "price": 794,
+    "airlines": "Singapore Airlines",
+    "dep": "2027-08-10T18:00",
+    "arr": "2027-08-11T09:05",
+    "dur": 1385,
+    "stops": 1,
+    "via": [
+     "SIN"
+    ],
+    "book": "https://www.singaporeair.com",
+    "leg": "CNS-MAD"
+   }
+  ]
  },
  "mas_barata": {
-  "clave": null,
+  "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
   "nombre": "Cairns primero",
   "ruta": "B",
   "dias": 10,
   "noches": 6,
-  "vuelos": 1573,
-  "total": 2083,
-  "total_viaje": 2598,
-  "minutos": null,
-  "texto": [
-   "MAD→CNS 2 ago 22:10→4 ago 11:50 (29h40) · Emirates/Qantas · 1.025 €",
-   "CNS→SYD 16:35 · Virgin · 131 € +30 maleta",
-   "SYD→MAD 10 ago · China Southern · 417 €"
-  ],
-  "tramos": []
+  "vuelos": 1623,
+  "total": 2133,
+  "minutos": 3345,
+  "total_viaje": 2648,
+  "tramos": [
+   {
+    "price": 1065,
+    "airlines": "Qatar Airways, Virgin Australia",
+    "dep": "2027-08-02T22:55",
+    "arr": "2027-08-04T09:50",
+    "dur": 1615,
+    "stops": 2,
+    "via": [
+     "DOH",
+     "MEL"
+    ],
+    "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+    "leg": "MAD-CNS"
+   },
+   {
+    "price": 109,
+    "airlines": "Jetstar",
+    "dep": "2027-08-06T06:45",
+    "arr": "2027-08-06T09:45",
+    "dur": 180,
+    "stops": 0,
+    "via": [],
+    "book": "https://www.jetstar.com",
+    "leg": "CNS-SYD"
+   },
+   {
+    "price": 419,
+    "airlines": "China Southern",
+    "dep": "2027-08-10T14:10",
+    "arr": "2027-08-11T08:00",
+    "dur": 1550,
+    "stops": 1,
+    "via": [
+     "CAN"
+    ],
+    "book": "https://www.csair.com",
+    "leg": "SYD-MAD"
+   }
+  ]
  },
- "top": [],
+ "top": [
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1623,
+   "total": 2133,
+   "minutos": 3345,
+   "total_viaje": 2648,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-06T06:45",
+     "arr": "2027-08-06T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-07T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1623,
+   "total": 2133,
+   "minutos": 3345,
+   "total_viaje": 2648,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-07T06:45",
+     "arr": "2027-08-07T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T06:45@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1623,
+   "total": 2133,
+   "minutos": 3590,
+   "total_viaje": 2648,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-06T06:45",
+     "arr": "2027-08-06T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-07T06:45@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1623,
+   "total": 2133,
+   "minutos": 3590,
+   "total_viaje": 2648,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-07T06:45",
+     "arr": "2027-08-07T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T15:35@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1635,
+   "total": 2145,
+   "minutos": 3340,
+   "total_viaje": 2660,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 121,
+     "airlines": "Jetstar",
+     "dep": "2027-08-06T15:35",
+     "arr": "2027-08-06T18:30",
+     "dur": 175,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-08T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1635,
+   "total": 2145,
+   "minutos": 3345,
+   "total_viaje": 2660,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 121,
+     "airlines": "Jetstar",
+     "dep": "2027-08-08T06:45",
+     "arr": "2027-08-08T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T15:35@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1635,
+   "total": 2145,
+   "minutos": 3585,
+   "total_viaje": 2660,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 121,
+     "airlines": "Jetstar",
+     "dep": "2027-08-06T15:35",
+     "arr": "2027-08-06T18:30",
+     "dur": 175,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-08T06:45@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1635,
+   "total": 2145,
+   "minutos": 3590,
+   "total_viaje": 2660,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 121,
+     "airlines": "Jetstar",
+     "dep": "2027-08-08T06:45",
+     "arr": "2027-08-08T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T10:45@Etihad, Jetstar|CNS-SYD@2027-08-05T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 7,
+   "vuelos": 1552,
+   "total": 2147,
+   "minutos": 3370,
+   "total_viaje": 2577,
+   "tramos": [
+    {
+     "price": 994,
+     "airlines": "Etihad, Jetstar",
+     "dep": "2027-08-02T10:45",
+     "arr": "2027-08-03T22:05",
+     "dur": 1640,
+     "stops": 2,
+     "via": [
+      "AUH",
+      "MEL"
+     ],
+     "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-05T06:45",
+     "arr": "2027-08-05T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T10:45@Etihad, Jetstar|CNS-SYD@2027-08-06T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 7,
+   "vuelos": 1552,
+   "total": 2147,
+   "minutos": 3370,
+   "total_viaje": 2577,
+   "tramos": [
+    {
+     "price": 994,
+     "airlines": "Etihad, Jetstar",
+     "dep": "2027-08-02T10:45",
+     "arr": "2027-08-03T22:05",
+     "dur": 1640,
+     "stops": 2,
+     "via": [
+      "AUH",
+      "MEL"
+     ],
+     "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-06T06:45",
+     "arr": "2027-08-06T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T10:45@Etihad, Jetstar|CNS-SYD@2027-08-07T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 7,
+   "vuelos": 1552,
+   "total": 2147,
+   "minutos": 3370,
+   "total_viaje": 2577,
+   "tramos": [
+    {
+     "price": 994,
+     "airlines": "Etihad, Jetstar",
+     "dep": "2027-08-02T10:45",
+     "arr": "2027-08-03T22:05",
+     "dur": 1640,
+     "stops": 2,
+     "via": [
+      "AUH",
+      "MEL"
+     ],
+     "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-07T06:45",
+     "arr": "2027-08-07T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T10:45@Etihad, Jetstar|CNS-SYD@2027-08-05T06:45@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 7,
+   "vuelos": 1552,
+   "total": 2147,
+   "minutos": 3615,
+   "total_viaje": 2577,
+   "tramos": [
+    {
+     "price": 994,
+     "airlines": "Etihad, Jetstar",
+     "dep": "2027-08-02T10:45",
+     "arr": "2027-08-03T22:05",
+     "dur": 1640,
+     "stops": 2,
+     "via": [
+      "AUH",
+      "MEL"
+     ],
+     "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-05T06:45",
+     "arr": "2027-08-05T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T10:45@Etihad, Jetstar|CNS-SYD@2027-08-06T06:45@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 7,
+   "vuelos": 1552,
+   "total": 2147,
+   "minutos": 3615,
+   "total_viaje": 2577,
+   "tramos": [
+    {
+     "price": 994,
+     "airlines": "Etihad, Jetstar",
+     "dep": "2027-08-02T10:45",
+     "arr": "2027-08-03T22:05",
+     "dur": 1640,
+     "stops": 2,
+     "via": [
+      "AUH",
+      "MEL"
+     ],
+     "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-06T06:45",
+     "arr": "2027-08-06T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T10:45@Etihad, Jetstar|CNS-SYD@2027-08-07T06:45@Jetstar|SYD-MAD@2027-08-10T10:05@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 7,
+   "vuelos": 1552,
+   "total": 2147,
+   "minutos": 3615,
+   "total_viaje": 2577,
+   "tramos": [
+    {
+     "price": 994,
+     "airlines": "Etihad, Jetstar",
+     "dep": "2027-08-02T10:45",
+     "arr": "2027-08-03T22:05",
+     "dur": 1640,
+     "stops": 2,
+     "via": [
+      "AUH",
+      "MEL"
+     ],
+     "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 109,
+     "airlines": "Jetstar",
+     "dep": "2027-08-07T06:45",
+     "arr": "2027-08-07T09:45",
+     "dur": 180,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.jetstar.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T10:05",
+     "arr": "2027-08-11T08:00",
+     "dur": 1795,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  },
+  {
+   "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T16:35@Virgin Australia|SYD-MAD@2027-08-10T14:10@China Southern",
+   "nombre": "Cairns primero",
+   "ruta": "B",
+   "dias": 10,
+   "noches": 6,
+   "vuelos": 1639,
+   "total": 2149,
+   "minutos": 3340,
+   "total_viaje": 2664,
+   "tramos": [
+    {
+     "price": 1065,
+     "airlines": "Qatar Airways, Virgin Australia",
+     "dep": "2027-08-02T22:55",
+     "arr": "2027-08-04T09:50",
+     "dur": 1615,
+     "stops": 2,
+     "via": [
+      "DOH",
+      "MEL"
+     ],
+     "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+     "leg": "MAD-CNS"
+    },
+    {
+     "price": 125,
+     "airlines": "Virgin Australia",
+     "dep": "2027-08-06T16:35",
+     "arr": "2027-08-06T19:30",
+     "dur": 175,
+     "stops": 0,
+     "via": [],
+     "book": "https://www.virginaustralia.com",
+     "leg": "CNS-SYD"
+    },
+    {
+     "price": 419,
+     "airlines": "China Southern",
+     "dep": "2027-08-10T14:10",
+     "arr": "2027-08-11T08:00",
+     "dur": 1550,
+     "stops": 1,
+     "via": [
+      "CAN"
+     ],
+     "book": "https://www.csair.com",
+     "leg": "SYD-MAD"
+    }
+   ]
+  }
+ ],
  "minimos": {
   "MAD-SYD": {
-   "2027-08-01": 945,
-   "2027-08-02": 769,
-   "2027-08-03": 769,
+   "2027-08-01": 964,
+   "2027-08-02": 768,
+   "2027-08-03": 768,
    "2027-08-04": 891
   },
   "MAD-CNS": {
-   "2027-08-01": 1025,
-   "2027-08-02": 1025,
-   "2027-08-03": 957,
-   "2027-08-04": 1103
+   "2027-08-01": 951,
+   "2027-08-02": 994,
+   "2027-08-03": 951,
+   "2027-08-04": 994
   },
   "CNS-MAD": {
-   "2027-08-10": 762,
-   "2027-08-11": null,
-   "2027-08-12": 927,
-   "2027-08-13": 928,
-   "2027-08-14": 1008,
-   "2027-08-15": 930
+   "2027-08-10": 754,
+   "2027-08-11": 754,
+   "2027-08-12": 754,
+   "2027-08-13": 780,
+   "2027-08-14": 780,
+   "2027-08-15": 754
   },
   "SYD-MAD": {
-   "2027-08-10": 417,
-   "2027-08-11": 866,
-   "2027-08-12": 866,
-   "2027-08-13": 805,
-   "2027-08-14": 960,
-   "2027-08-15": 477
+   "2027-08-10": 419,
+   "2027-08-11": 810,
+   "2027-08-12": 870,
+   "2027-08-13": 727,
+   "2027-08-14": 480,
+   "2027-08-15": 480
+  },
+  "SYD-CNS": {
+   "2027-08-02": 100,
+   "2027-08-03": 87,
+   "2027-08-04": 87,
+   "2027-08-05": 100,
+   "2027-08-06": 94,
+   "2027-08-07": 87,
+   "2027-08-08": 87,
+   "2027-08-09": 87,
+   "2027-08-10": 87,
+   "2027-08-11": 87,
+   "2027-08-12": 87,
+   "2027-08-13": 90,
+   "2027-08-14": 87
+  },
+  "CNS-SYD": {
+   "2027-08-02": 121,
+   "2027-08-03": 109,
+   "2027-08-04": 100,
+   "2027-08-05": 109,
+   "2027-08-06": 109,
+   "2027-08-07": 109,
+   "2027-08-08": 121,
+   "2027-08-09": 121,
+   "2027-08-10": 100,
+   "2027-08-11": 90,
+   "2027-08-12": 100,
+   "2027-08-13": 100,
+   "2027-08-14": 109
   }
  },
- "legs": {},
- "motivos_alerta": [],
- "alerta_enviada": false
+ "legs": {
+  "MAD-SYD": {
+   "2027-08-01": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20MAD%20on%202027-08-01%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 6,
+    "options": [
+     {
+      "price": 964,
+      "airlines": "Qantas",
+      "dep": "2027-08-01T15:25",
+      "arr": "2027-08-02T22:05",
+      "dur": 1360,
+      "stops": 1,
+      "via": [
+       "DXB"
+      ],
+      "book": "https://www.qantas.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 964,
+      "airlines": "Qantas",
+      "dep": "2027-08-01T22:10",
+      "arr": "2027-08-03T06:05",
+      "dur": 1435,
+      "stops": 1,
+      "via": [
+       "DXB"
+      ],
+      "book": "https://www.qantas.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1091,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-01T22:55",
+      "arr": "2027-08-03T06:25",
+      "dur": 1410,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-01&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1091,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-01T09:05",
+      "arr": "2027-08-02T17:05",
+      "dur": 1440,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-01&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1109,
+      "airlines": "Malaysia Airlines",
+      "dep": "2027-08-01T22:55",
+      "arr": "2027-08-03T10:00",
+      "dur": 1625,
+      "stops": 2,
+      "via": [
+       "DOH",
+       "KUL"
+      ],
+      "book": "https://www.malaysiaairlines.com",
+      "leg": "MAD-SYD"
+     }
+    ]
+   },
+   "2027-08-02": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20MAD%20on%202027-08-02%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 4,
+    "options": [
+     {
+      "price": 768,
+      "airlines": "Etihad",
+      "dep": "2027-08-02T21:50",
+      "arr": "2027-08-04T06:10",
+      "dur": 1460,
+      "stops": 1,
+      "via": [
+       "AUH"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 891,
+      "airlines": "China Southern",
+      "dep": "2027-08-02T10:30",
+      "arr": "2027-08-03T19:25",
+      "dur": 1495,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 928,
+      "airlines": "Etihad",
+      "dep": "2027-08-02T10:45",
+      "arr": "2027-08-03T16:50",
+      "dur": 1325,
+      "stops": 1,
+      "via": [
+       "AUH"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 954,
+      "airlines": "Iberia",
+      "dep": "2027-08-02T09:05",
+      "arr": "2027-08-03T17:55",
+      "dur": 1490,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://www.iberia.com/flights/?market=US&language=en&TRIP_TYPE=1&BEGIN_CITY_01=MAD&END_CITY_01=SYD&BEGIN_DAY_01=02&BEGIN_MONTH_01=202708&BEGIN_YEAR_01=2027&FARE_TYPE=R&ADT=1&CHD=0&INF=0&BNN=0&YTH=0&YCD=0&boton=Search&bookingMarket=US#!/availability",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 964,
+      "airlines": "Qantas",
+      "dep": "2027-08-02T15:25",
+      "arr": "2027-08-03T22:05",
+      "dur": 1360,
+      "stops": 1,
+      "via": [
+       "DXB"
+      ],
+      "book": "https://www.qantas.com",
+      "leg": "MAD-SYD"
+     }
+    ]
+   },
+   "2027-08-03": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20MAD%20on%202027-08-03%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 5,
+    "options": [
+     {
+      "price": 768,
+      "airlines": "Etihad",
+      "dep": "2027-08-03T10:45",
+      "arr": "2027-08-04T16:50",
+      "dur": 1325,
+      "stops": 1,
+      "via": [
+       "AUH"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708030000&FLOW=REVENUE",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 768,
+      "airlines": "Etihad",
+      "dep": "2027-08-03T21:50",
+      "arr": "2027-08-05T06:10",
+      "dur": 1460,
+      "stops": 1,
+      "via": [
+       "AUH"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708030000&FLOW=REVENUE",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 896,
+      "airlines": "Qantas",
+      "dep": "2027-08-03T22:10",
+      "arr": "2027-08-05T06:05",
+      "dur": 1435,
+      "stops": 1,
+      "via": [
+       "DXB"
+      ],
+      "book": "https://www.qantas.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1013,
+      "airlines": "Qantas",
+      "dep": "2027-08-03T22:10",
+      "arr": "2027-08-05T10:20",
+      "dur": 1690,
+      "stops": 2,
+      "via": [
+       "DXB",
+       "BNE"
+      ],
+      "book": "https://www.qantas.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1060,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-03T22:55",
+      "arr": "2027-08-05T06:25",
+      "dur": 1410,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-03&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-SYD"
+     }
+    ]
+   },
+   "2027-08-04": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20MAD%20on%202027-08-04%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 6,
+    "options": [
+     {
+      "price": 891,
+      "airlines": "China Southern",
+      "dep": "2027-08-04T10:30",
+      "arr": "2027-08-05T19:25",
+      "dur": 1495,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 926,
+      "airlines": "Etihad",
+      "dep": "2027-08-04T16:27",
+      "arr": "2027-08-06T06:10",
+      "dur": 1783,
+      "stops": 2,
+      "via": [
+       "BCN",
+       "AUH"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=XOC&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708040000&FLOW=REVENUE",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1010,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-04T10:15",
+      "arr": "2027-08-05T19:30",
+      "dur": 1515,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1022,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-04T22:55",
+      "arr": "2027-08-06T06:25",
+      "dur": 1410,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-04&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-SYD"
+     },
+     {
+      "price": 1022,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-04T09:05",
+      "arr": "2027-08-05T17:05",
+      "dur": 1440,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=SYD&departing=2027-08-04&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-SYD"
+     }
+    ]
+   }
+  },
+  "MAD-CNS": {
+   "2027-08-01": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20MAD%20on%202027-08-01%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 11,
+    "options": [
+     {
+      "price": 951,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-01T10:45",
+      "arr": "2027-08-02T22:25",
+      "dur": 1660,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "SYD"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708010000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 994,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-01T10:45",
+      "arr": "2027-08-02T22:05",
+      "dur": 1640,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "MEL"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708010000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1096,
+      "airlines": "Qatar Airways, Virgin Australia",
+      "dep": "2027-08-01T22:55",
+      "arr": "2027-08-03T09:50",
+      "dur": 1615,
+      "stops": 2,
+      "via": [
+       "DOH",
+       "MEL"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-01&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1106,
+      "airlines": "Emirates, Jetstar",
+      "dep": "2027-08-01T22:10",
+      "arr": "2027-08-03T11:15",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "DXB",
+       "BNE"
+      ],
+      "book": "https://www.emirates.com",
+      "leg": "MAD-CNS"
+     }
+    ]
+   },
+   "2027-08-02": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20MAD%20on%202027-08-02%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 11,
+    "options": [
+     {
+      "price": 994,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-02T10:45",
+      "arr": "2027-08-03T22:05",
+      "dur": 1640,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "MEL"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1001,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-02T10:45",
+      "arr": "2027-08-03T22:25",
+      "dur": 1660,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "SYD"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1065,
+      "airlines": "Qatar Airways, Virgin Australia",
+      "dep": "2027-08-02T22:55",
+      "arr": "2027-08-04T09:50",
+      "dur": 1615,
+      "stops": 2,
+      "via": [
+       "DOH",
+       "MEL"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1083,
+      "airlines": "SWISS, Singapore Airlines",
+      "dep": "2027-08-02T19:30",
+      "arr": "2027-08-04T05:50",
+      "dur": 1580,
+      "stops": 2,
+      "via": [
+       "ZRH",
+       "SIN"
+      ],
+      "book": "https://www.swiss.com",
+      "leg": "MAD-CNS"
+     }
+    ]
+   },
+   "2027-08-03": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20MAD%20on%202027-08-03%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 11,
+    "options": [
+     {
+      "price": 951,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-03T10:45",
+      "arr": "2027-08-04T22:25",
+      "dur": 1660,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "SYD"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708030000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 994,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-03T10:45",
+      "arr": "2027-08-04T22:05",
+      "dur": 1640,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "MEL"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708030000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1038,
+      "airlines": "Emirates, Jetstar",
+      "dep": "2027-08-03T22:10",
+      "arr": "2027-08-05T11:15",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "DXB",
+       "BNE"
+      ],
+      "book": "https://www.emirates.com",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1065,
+      "airlines": "Qatar Airways, Virgin Australia",
+      "dep": "2027-08-03T22:55",
+      "arr": "2027-08-05T09:50",
+      "dur": 1615,
+      "stops": 2,
+      "via": [
+       "DOH",
+       "MEL"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-03&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-CNS"
+     }
+    ]
+   },
+   "2027-08-04": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20MAD%20on%202027-08-04%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 10,
+    "options": [
+     {
+      "price": 994,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-04T10:45",
+      "arr": "2027-08-05T22:05",
+      "dur": 1640,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "MEL"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708040000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1001,
+      "airlines": "Etihad, Jetstar",
+      "dep": "2027-08-04T10:45",
+      "arr": "2027-08-05T22:25",
+      "dur": 1660,
+      "stops": 2,
+      "via": [
+       "AUH",
+       "SYD"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=CNS&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708040000&FLOW=REVENUE",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1059,
+      "airlines": "Qatar Airways, Virgin Australia",
+      "dep": "2027-08-04T22:55",
+      "arr": "2027-08-06T09:50",
+      "dur": 1615,
+      "stops": 2,
+      "via": [
+       "DOH",
+       "MEL"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-04&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1083,
+      "airlines": "SWISS, Singapore Airlines",
+      "dep": "2027-08-04T19:30",
+      "arr": "2027-08-06T05:50",
+      "dur": 1580,
+      "stops": 2,
+      "via": [
+       "ZRH",
+       "SIN"
+      ],
+      "book": "https://www.swiss.com",
+      "leg": "MAD-CNS"
+     },
+     {
+      "price": 1091,
+      "airlines": "Lufthansa, Singapore Airlines",
+      "dep": "2027-08-04T18:25",
+      "arr": "2027-08-06T05:50",
+      "dur": 1645,
+      "stops": 2,
+      "via": [
+       "MUC",
+       "SIN"
+      ],
+      "book": "https://www.lufthansa.com",
+      "leg": "MAD-CNS"
+     }
+    ]
+   }
+  },
+  "CNS-MAD": {
+   "2027-08-10": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20CNS%20on%202027-08-10%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 12,
+    "options": [
+     {
+      "price": 754,
+      "airlines": "Virgin Australia, Qatar Airways",
+      "dep": "2027-08-10T10:30",
+      "arr": "2027-08-11T07:35",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "MEL",
+       "DOH"
+      ],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 794,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-10T18:00",
+      "arr": "2027-08-11T09:05",
+      "dur": 1385,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 947,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-10T16:35",
+      "arr": "2027-08-11T14:15",
+      "dur": 1780,
+      "stops": 2,
+      "via": [
+       "SYD",
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=CNS&toStation=MAD&departing=2027-08-10&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "CNS-MAD"
+     }
+    ]
+   },
+   "2027-08-11": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20CNS%20on%202027-08-11%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 12,
+    "options": [
+     {
+      "price": 754,
+      "airlines": "Virgin Australia, Qatar Airways",
+      "dep": "2027-08-11T10:30",
+      "arr": "2027-08-12T07:35",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "MEL",
+       "DOH"
+      ],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 794,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-11T18:00",
+      "arr": "2027-08-12T09:05",
+      "dur": 1385,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 947,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-11T16:35",
+      "arr": "2027-08-12T14:15",
+      "dur": 1780,
+      "stops": 2,
+      "via": [
+       "SYD",
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=CNS&toStation=MAD&departing=2027-08-11&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "CNS-MAD"
+     }
+    ]
+   },
+   "2027-08-12": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20CNS%20on%202027-08-12%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 13,
+    "options": [
+     {
+      "price": 754,
+      "airlines": "Virgin Australia, Qatar Airways",
+      "dep": "2027-08-12T10:30",
+      "arr": "2027-08-13T07:35",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "MEL",
+       "DOH"
+      ],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 947,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-12T16:35",
+      "arr": "2027-08-13T14:15",
+      "dur": 1780,
+      "stops": 2,
+      "via": [
+       "SYD",
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=CNS&toStation=MAD&departing=2027-08-12&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "CNS-MAD"
+     }
+    ]
+   },
+   "2027-08-13": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20CNS%20on%202027-08-13%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 12,
+    "options": [
+     {
+      "price": 780,
+      "airlines": "Virgin Australia, Qatar Airways",
+      "dep": "2027-08-13T10:30",
+      "arr": "2027-08-14T07:35",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "MEL",
+       "DOH"
+      ],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 911,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-13T18:00",
+      "arr": "2027-08-14T09:05",
+      "dur": 1385,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 973,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-13T16:35",
+      "arr": "2027-08-14T14:15",
+      "dur": 1780,
+      "stops": 2,
+      "via": [
+       "SYD",
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=CNS&toStation=MAD&departing=2027-08-13&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "CNS-MAD"
+     }
+    ]
+   },
+   "2027-08-14": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20CNS%20on%202027-08-14%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 13,
+    "options": [
+     {
+      "price": 780,
+      "airlines": "Virgin Australia, Qatar Airways",
+      "dep": "2027-08-14T10:30",
+      "arr": "2027-08-15T07:35",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "MEL",
+       "DOH"
+      ],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-MAD"
+     },
+     {
+      "price": 979,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-14T16:35",
+      "arr": "2027-08-15T14:15",
+      "dur": 1780,
+      "stops": 2,
+      "via": [
+       "SYD",
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=CNS&toStation=MAD&departing=2027-08-14&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "CNS-MAD"
+     }
+    ]
+   },
+   "2027-08-15": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20CNS%20on%202027-08-15%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 14,
+    "options": [
+     {
+      "price": 754,
+      "airlines": "Virgin Australia, Qatar Airways",
+      "dep": "2027-08-15T10:30",
+      "arr": "2027-08-16T07:35",
+      "dur": 1745,
+      "stops": 2,
+      "via": [
+       "MEL",
+       "DOH"
+      ],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-MAD"
+     }
+    ]
+   }
+  },
+  "SYD-MAD": {
+   "2027-08-10": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20SYD%20on%202027-08-10%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 9,
+    "options": [
+     {
+      "price": 419,
+      "airlines": "China Southern",
+      "dep": "2027-08-10T14:10",
+      "arr": "2027-08-11T08:00",
+      "dur": 1550,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 419,
+      "airlines": "China Southern",
+      "dep": "2027-08-10T10:05",
+      "arr": "2027-08-11T08:00",
+      "dur": 1795,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 810,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-10T13:00",
+      "arr": "2027-08-11T09:05",
+      "dur": 1685,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 819,
+      "airlines": "JAL",
+      "dep": "2027-08-10T08:55",
+      "arr": "2027-08-11T06:45",
+      "dur": 1790,
+      "stops": 1,
+      "via": [
+       "HND"
+      ],
+      "book": "https://www.jal.co.jp/cgi-bin/jal/dispatcher/interReservation.cgi?DEPARTURE_LOCATION_1=SYD&ARRIVAL_LOCATION_1=MAD&DEPARTURE_DATE_1=202708100000&PATTERN=1B&LANGUAGE=GB&COUNTRY_SITE=JAL_AR_US&CFF_1=1YE&DEVICE_TYPE=DESKTOP&NB_ADT=1&NB_CHD=0&NB_INF=0&IS_FLEXIBLE=false",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 844,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-10T15:00",
+      "arr": "2027-08-11T09:05",
+      "dur": 1565,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     }
+    ]
+   },
+   "2027-08-11": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20SYD%20on%202027-08-11%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 8,
+    "options": [
+     {
+      "price": 810,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-11T13:00",
+      "arr": "2027-08-12T09:05",
+      "dur": 1685,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 844,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-11T15:00",
+      "arr": "2027-08-12T09:05",
+      "dur": 1565,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 870,
+      "airlines": "China Southern",
+      "dep": "2027-08-11T14:10",
+      "arr": "2027-08-12T08:00",
+      "dur": 1550,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 870,
+      "airlines": "China Southern",
+      "dep": "2027-08-11T10:05",
+      "arr": "2027-08-12T08:00",
+      "dur": 1795,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 920,
+      "airlines": "Etihad",
+      "dep": "2027-08-11T15:40",
+      "arr": "2027-08-12T08:10",
+      "dur": 1470,
+      "stops": 1,
+      "via": [
+       "AUH"
+      ],
+      "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=SYD&E_LOCATION=MAD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708110000&FLOW=REVENUE",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 944,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-11T15:50",
+      "arr": "2027-08-12T07:35",
+      "dur": 1425,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-11&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     }
+    ]
+   },
+   "2027-08-12": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20SYD%20on%202027-08-12%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 10,
+    "options": [
+     {
+      "price": 870,
+      "airlines": "China Southern",
+      "dep": "2027-08-12T14:10",
+      "arr": "2027-08-13T08:00",
+      "dur": 1550,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 870,
+      "airlines": "China Southern",
+      "dep": "2027-08-12T10:05",
+      "arr": "2027-08-13T08:00",
+      "dur": 1795,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 922,
+      "airlines": "China Eastern",
+      "dep": "2027-08-12T11:00",
+      "arr": "2027-08-13T08:40",
+      "dur": 1780,
+      "stops": 1,
+      "via": [
+       "PVG"
+      ],
+      "book": "https://us.ceair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 944,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-12T21:55",
+      "arr": "2027-08-13T14:15",
+      "dur": 1460,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-12&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 950,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-12T21:45",
+      "arr": "2027-08-13T14:15",
+      "dur": 1470,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-12&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     }
+    ]
+   },
+   "2027-08-13": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20SYD%20on%202027-08-13%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 8,
+    "options": [
+     {
+      "price": 727,
+      "airlines": "China Eastern",
+      "dep": "2027-08-13T11:00",
+      "arr": "2027-08-14T08:40",
+      "dur": 1780,
+      "stops": 1,
+      "via": [
+       "PVG"
+      ],
+      "book": "https://us.ceair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 810,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-13T13:00",
+      "arr": "2027-08-14T09:05",
+      "dur": 1685,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 819,
+      "airlines": "JAL",
+      "dep": "2027-08-13T08:55",
+      "arr": "2027-08-14T06:45",
+      "dur": 1790,
+      "stops": 1,
+      "via": [
+       "HND"
+      ],
+      "book": "https://www.jal.co.jp/cgi-bin/jal/dispatcher/interReservation.cgi?DEPARTURE_LOCATION_1=SYD&ARRIVAL_LOCATION_1=MAD&DEPARTURE_DATE_1=202708130000&PATTERN=1B&LANGUAGE=GB&COUNTRY_SITE=JAL_AR_US&CFF_1=1YE&DEVICE_TYPE=DESKTOP&NB_ADT=1&NB_CHD=0&NB_INF=0&IS_FLEXIBLE=false",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 844,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-13T15:00",
+      "arr": "2027-08-14T09:05",
+      "dur": 1565,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 969,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-13T15:50",
+      "arr": "2027-08-14T07:35",
+      "dur": 1425,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-13&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     }
+    ]
+   },
+   "2027-08-14": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20SYD%20on%202027-08-14%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 9,
+    "options": [
+     {
+      "price": 480,
+      "airlines": "China Southern",
+      "dep": "2027-08-14T14:10",
+      "arr": "2027-08-15T08:00",
+      "dur": 1550,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 480,
+      "airlines": "China Southern",
+      "dep": "2027-08-14T10:05",
+      "arr": "2027-08-15T08:00",
+      "dur": 1795,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 969,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-14T15:50",
+      "arr": "2027-08-15T07:35",
+      "dur": 1425,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-14&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 969,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-14T21:55",
+      "arr": "2027-08-15T14:15",
+      "dur": 1460,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-14&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 969,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-14T15:50",
+      "arr": "2027-08-15T08:35",
+      "dur": 1485,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-14&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     }
+    ]
+   },
+   "2027-08-15": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20SYD%20on%202027-08-15%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 7,
+    "options": [
+     {
+      "price": 480,
+      "airlines": "China Southern",
+      "dep": "2027-08-15T14:10",
+      "arr": "2027-08-16T08:00",
+      "dur": 1550,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 480,
+      "airlines": "China Southern",
+      "dep": "2027-08-15T10:05",
+      "arr": "2027-08-16T08:00",
+      "dur": 1795,
+      "stops": 1,
+      "via": [
+       "CAN"
+      ],
+      "book": "https://www.csair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 810,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-15T13:00",
+      "arr": "2027-08-16T09:05",
+      "dur": 1685,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 819,
+      "airlines": "JAL",
+      "dep": "2027-08-15T08:55",
+      "arr": "2027-08-16T06:45",
+      "dur": 1790,
+      "stops": 1,
+      "via": [
+       "HND"
+      ],
+      "book": "https://www.jal.co.jp/cgi-bin/jal/dispatcher/interReservation.cgi?DEPARTURE_LOCATION_1=SYD&ARRIVAL_LOCATION_1=MAD&DEPARTURE_DATE_1=202708150000&PATTERN=1B&LANGUAGE=GB&COUNTRY_SITE=JAL_AR_US&CFF_1=1YE&DEVICE_TYPE=DESKTOP&NB_ADT=1&NB_CHD=0&NB_INF=0&IS_FLEXIBLE=false",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 844,
+      "airlines": "Singapore Airlines",
+      "dep": "2027-08-15T15:00",
+      "arr": "2027-08-16T09:05",
+      "dur": 1565,
+      "stops": 1,
+      "via": [
+       "SIN"
+      ],
+      "book": "https://www.singaporeair.com",
+      "leg": "SYD-MAD"
+     },
+     {
+      "price": 944,
+      "airlines": "Qatar Airways",
+      "dep": "2027-08-15T15:50",
+      "arr": "2027-08-16T07:35",
+      "dur": 1425,
+      "stops": 1,
+      "via": [
+       "DOH"
+      ],
+      "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=SYD&toStation=MAD&departing=2027-08-15&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+      "leg": "SYD-MAD"
+     }
+    ]
+   }
+  },
+  "SYD-CNS": {
+   "2027-08-02": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-02%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T19:15",
+      "arr": "2027-08-02T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T06:10",
+      "arr": "2027-08-02T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T15:15",
+      "arr": "2027-08-02T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-02T15:10",
+      "arr": "2027-08-02T18:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-02T12:40",
+      "arr": "2027-08-02T15:55",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-03": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-03%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T06:10",
+      "arr": "2027-08-03T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 90,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T19:15",
+      "arr": "2027-08-03T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T15:15",
+      "arr": "2027-08-03T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T10:30",
+      "arr": "2027-08-03T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-03T08:10",
+      "arr": "2027-08-03T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-04": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-04%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T06:10",
+      "arr": "2027-08-04T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T19:15",
+      "arr": "2027-08-04T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T15:15",
+      "arr": "2027-08-04T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T10:30",
+      "arr": "2027-08-04T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-04T12:40",
+      "arr": "2027-08-04T15:55",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-05": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-05%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-05T19:15",
+      "arr": "2027-08-05T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-05T06:10",
+      "arr": "2027-08-05T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-05T15:15",
+      "arr": "2027-08-05T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-05T08:10",
+      "arr": "2027-08-05T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-05T12:40",
+      "arr": "2027-08-05T15:55",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-06": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-06%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 94,
+      "airlines": "Jetstar",
+      "dep": "2027-08-06T06:10",
+      "arr": "2027-08-06T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-06T19:15",
+      "arr": "2027-08-06T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-06T15:15",
+      "arr": "2027-08-06T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-06T15:10",
+      "arr": "2027-08-06T18:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-06T12:40",
+      "arr": "2027-08-06T15:55",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-07": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-07%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T19:15",
+      "arr": "2027-08-07T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T06:10",
+      "arr": "2027-08-07T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T15:15",
+      "arr": "2027-08-07T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T10:30",
+      "arr": "2027-08-07T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-07T12:40",
+      "arr": "2027-08-07T15:55",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-08": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-08%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T19:15",
+      "arr": "2027-08-08T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T06:10",
+      "arr": "2027-08-08T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T15:15",
+      "arr": "2027-08-08T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T10:30",
+      "arr": "2027-08-08T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-08T08:10",
+      "arr": "2027-08-08T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-09": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-09%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-09T06:10",
+      "arr": "2027-08-09T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 90,
+      "airlines": "Jetstar",
+      "dep": "2027-08-09T19:15",
+      "arr": "2027-08-09T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-09T15:15",
+      "arr": "2027-08-09T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-09T10:30",
+      "arr": "2027-08-09T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-09T15:10",
+      "arr": "2027-08-09T18:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-10": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-10%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T19:15",
+      "arr": "2027-08-10T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T06:10",
+      "arr": "2027-08-10T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T15:15",
+      "arr": "2027-08-10T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T10:30",
+      "arr": "2027-08-10T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-10T08:10",
+      "arr": "2027-08-10T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-11": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-11%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T19:15",
+      "arr": "2027-08-11T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T06:10",
+      "arr": "2027-08-11T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T15:15",
+      "arr": "2027-08-11T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T10:30",
+      "arr": "2027-08-11T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-11T08:10",
+      "arr": "2027-08-11T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-12": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-12%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T19:15",
+      "arr": "2027-08-12T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 94,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T06:10",
+      "arr": "2027-08-12T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T15:15",
+      "arr": "2027-08-12T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T10:30",
+      "arr": "2027-08-12T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-12T08:10",
+      "arr": "2027-08-12T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-13": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-13%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 90,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T19:15",
+      "arr": "2027-08-13T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 90,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T06:10",
+      "arr": "2027-08-13T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T15:15",
+      "arr": "2027-08-13T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T10:30",
+      "arr": "2027-08-13T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-13T12:40",
+      "arr": "2027-08-13T15:55",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   },
+   "2027-08-14": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20CNS%20from%20SYD%20on%202027-08-14%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T19:15",
+      "arr": "2027-08-14T22:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 87,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T06:10",
+      "arr": "2027-08-14T09:20",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T15:15",
+      "arr": "2027-08-14T18:25",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T10:30",
+      "arr": "2027-08-14T13:40",
+      "dur": 190,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "SYD-CNS"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-14T08:10",
+      "arr": "2027-08-14T11:25",
+      "dur": 195,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "SYD-CNS"
+     }
+    ]
+   }
+  },
+  "CNS-SYD": {
+   "2027-08-02": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-02%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T06:45",
+      "arr": "2027-08-02T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-02T19:15",
+      "arr": "2027-08-02T22:10",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 151,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T19:05",
+      "arr": "2027-08-02T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 151,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T15:35",
+      "arr": "2027-08-02T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 151,
+      "airlines": "Jetstar",
+      "dep": "2027-08-02T10:05",
+      "arr": "2027-08-02T13:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-03": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-03%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T06:45",
+      "arr": "2027-08-03T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T19:05",
+      "arr": "2027-08-03T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-03T16:35",
+      "arr": "2027-08-03T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T10:05",
+      "arr": "2027-08-03T13:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-03T15:35",
+      "arr": "2027-08-03T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-04": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-04%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T06:45",
+      "arr": "2027-08-04T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T15:35",
+      "arr": "2027-08-04T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T10:05",
+      "arr": "2027-08-04T13:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-04T19:05",
+      "arr": "2027-08-04T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-04T12:10",
+      "arr": "2027-08-04T15:05",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-05": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-05%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-05T06:45",
+      "arr": "2027-08-05T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-05T15:35",
+      "arr": "2027-08-05T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-05T19:05",
+      "arr": "2027-08-05T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-05T12:10",
+      "arr": "2027-08-05T15:05",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-05T16:35",
+      "arr": "2027-08-05T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-06": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-06%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-06T06:45",
+      "arr": "2027-08-06T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-06T15:35",
+      "arr": "2027-08-06T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-06T16:35",
+      "arr": "2027-08-06T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-06T19:15",
+      "arr": "2027-08-06T22:10",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-06T19:05",
+      "arr": "2027-08-06T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-07": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-07%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T06:45",
+      "arr": "2027-08-07T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-07T16:35",
+      "arr": "2027-08-07T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-07T12:10",
+      "arr": "2027-08-07T15:05",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T19:05",
+      "arr": "2027-08-07T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-07T15:35",
+      "arr": "2027-08-07T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-08": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-08%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T06:45",
+      "arr": "2027-08-08T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-08T16:35",
+      "arr": "2027-08-08T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-08T19:15",
+      "arr": "2027-08-08T22:10",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T15:35",
+      "arr": "2027-08-08T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 144,
+      "airlines": "Jetstar",
+      "dep": "2027-08-08T12:00",
+      "arr": "2027-08-08T17:50",
+      "dur": 350,
+      "stops": 1,
+      "via": [
+       "MCY"
+      ],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-09": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-09%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-09T06:45",
+      "arr": "2027-08-09T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-09T12:10",
+      "arr": "2027-08-09T15:05",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-09T16:35",
+      "arr": "2027-08-09T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-09T19:15",
+      "arr": "2027-08-09T22:10",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 133,
+      "airlines": "Jetstar",
+      "dep": "2027-08-09T19:05",
+      "arr": "2027-08-09T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-10": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-10%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T06:45",
+      "arr": "2027-08-10T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T15:35",
+      "arr": "2027-08-10T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-10T19:05",
+      "arr": "2027-08-10T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-10T12:10",
+      "arr": "2027-08-10T15:05",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-10T16:35",
+      "arr": "2027-08-10T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-11": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-11%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 90,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T06:45",
+      "arr": "2027-08-11T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T15:35",
+      "arr": "2027-08-11T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T19:05",
+      "arr": "2027-08-11T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-11T10:05",
+      "arr": "2027-08-11T13:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-11T16:35",
+      "arr": "2027-08-11T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-12": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-12%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T06:45",
+      "arr": "2027-08-12T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T15:35",
+      "arr": "2027-08-12T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-12T19:05",
+      "arr": "2027-08-12T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-12T19:15",
+      "arr": "2027-08-12T22:10",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-12T16:35",
+      "arr": "2027-08-12T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-13": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-13%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 100,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T06:45",
+      "arr": "2027-08-13T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T19:05",
+      "arr": "2027-08-13T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T15:35",
+      "arr": "2027-08-13T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-13T19:15",
+      "arr": "2027-08-13T22:10",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 151,
+      "airlines": "Jetstar",
+      "dep": "2027-08-13T10:05",
+      "arr": "2027-08-13T13:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   },
+   "2027-08-14": {
+    "status": "ok",
+    "source": "Parallel",
+    "url": "https://www.google.com/travel/flights?q=Flights%20to%20SYD%20from%20CNS%20on%202027-08-14%20oneway&curr=EUR&hl=es",
+    "descartados_30h": 0,
+    "options": [
+     {
+      "price": 109,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T06:45",
+      "arr": "2027-08-14T09:45",
+      "dur": 180,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T19:05",
+      "arr": "2027-08-14T22:00",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 121,
+      "airlines": "Jetstar",
+      "dep": "2027-08-14T15:35",
+      "arr": "2027-08-14T18:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.jetstar.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-14T12:10",
+      "arr": "2027-08-14T15:05",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     },
+     {
+      "price": 125,
+      "airlines": "Virgin Australia",
+      "dep": "2027-08-14T16:35",
+      "arr": "2027-08-14T19:30",
+      "dur": 175,
+      "stops": 0,
+      "via": [],
+      "book": "https://www.virginaustralia.com",
+      "leg": "CNS-SYD"
+     }
+    ]
+   }
+  }
+ },
+ "motivos_alerta": [
+  "MÁS BARATA: 2.083 € → 2.133 € por persona (+50 €, +2,4 %)"
+ ],
+ "alerta_enviada": true
 }

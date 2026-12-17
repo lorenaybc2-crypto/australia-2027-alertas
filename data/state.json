@@ -1,37 +1,104 @@
 {
- "fecha": "2026-12-16",
+ "fecha": "2026-12-17",
  "recomendada": {
-  "clave": null,
+  "clave": "MAD-SYD@2027-08-02T21:50@Etihad|SYD-CNS@2027-08-07T19:15@Jetstar|CNS-MAD@2027-08-10T18:00@Singapore Airlines",
   "nombre": "Sídney primero",
   "ruta": "A",
   "dias": 10,
   "noches": 6,
-  "vuelos": 1662,
-  "total": 2172,
-  "total_viaje": 2688,
-  "minutos": null,
-  "texto": [
-   "MAD→SYD 2 ago 21:50→4 ago 06:10 (24h20) · Etihad · 769 €",
-   "SYD→CNS 7 ago 08:10 · Virgin · 101 € +30 maleta",
-   "CNS→MAD 10 ago 18:00→11 ago 09:05 (23h05) · Singapore · 762 €"
-  ],
-  "tramos": []
+  "vuelos": 1679,
+  "total": 2189,
+  "minutos": 3035,
+  "total_viaje": 2704,
+  "tramos": [
+   {
+    "price": 768,
+    "airlines": "Etihad",
+    "dep": "2027-08-02T21:50",
+    "arr": "2027-08-04T06:10",
+    "dur": 1460,
+    "stops": 1,
+    "via": [
+     "AUH"
+    ],
+    "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+    "leg": "MAD-SYD"
+   },
+   {
+    "price": 87,
+    "airlines": "Jetstar",
+    "dep": "2027-08-07T19:15",
+    "arr": "2027-08-07T22:25",
+    "dur": 190,
+    "stops": 0,
+    "via": [],
+    "book": "https://www.jetstar.com",
+    "leg": "SYD-CNS"
+   },
+   {
+    "price": 794,
+    "airlines": "Singapore Airlines",
+    "dep": "2027-08-10T18:00",
+    "arr": "2027-08-11T09:05",
+    "dur": 1385,
+    "stops": 1,
+    "via": [
+     "SIN"
+    ],
+    "book": "https://www.singaporeair.com",
+    "leg": "CNS-MAD"
+   }
+  ]
  },
  "mas_barata": {
-  "clave": null,
+  "clave": "MAD-CNS@2027-08-02T22:55@Qatar Airways, Virgin Australia|CNS-SYD@2027-08-06T06:45@Jetstar|SYD-MAD@2027-08-10T14:10@China Southern",
   "nombre": "Cairns primero",
   "ruta": "B",
   "dias": 10,
   "noches": 6,
-  "vuelos": 1573,
-  "total": 2083,
-  "total_viaje": 2598,
-  "minutos": null,
-  "texto": [
-   "MAD→CNS 2 ago 22:10→4 ago 11:50 (29h40) · Emirates/Qantas · 1.025 €",
-   "CNS→SYD 16:35 · Virgin · 131 € +30 maleta",
-   "SYD→MAD 10 ago · China Southern · 417 €"
-  ],
-  "tramos": []
+  "vuelos": 1623,
+  "total": 2133,
+  "minutos": 3345,
+  "total_viaje": 2648,
+  "tramos": [
+   {
+    "price": 1065,
+    "airlines": "Qatar Airways, Virgin Australia",
+    "dep": "2027-08-02T22:55",
+    "arr": "2027-08-04T09:50",
+    "dur": 1615,
+    "stops": 2,
+    "via": [
+     "DOH",
+     "MEL"
+    ],
+    "book": "https://booking.qatarairways.com/nsp/views/showBooking.action?widget=QR&searchType=F&addTaxToFare=Y&minPurTime=0&selLang=en&tripType=O&fromStation=MAD&toStation=CNS&departing=2027-08-02&bookingClass=E&adults=1&children=0&infants=0&ofw=0&teenager=0&flexibleDate=off",
+    "leg": "MAD-CNS"
+   },
+   {
+    "price": 109,
+    "airlines": "Jetstar",
+    "dep": "2027-08-06T06:45",
+    "arr": "2027-08-06T09:45",
+    "dur": 180,
+    "stops": 0,
+    "via": [],
+    "book": "https://www.jetstar.com",
+    "leg": "CNS-SYD"
+   },
+   {
+    "price": 419,
+    "airlines": "China Southern",
+    "dep": "2027-08-10T14:10",
+    "arr": "2027-08-11T08:00",
+    "dur": 1550,
+    "stops": 1,
+    "via": [
+     "CAN"
+    ],
+    "book": "https://www.csair.com",
+    "leg": "SYD-MAD"
+   }
+  ]
  }
 }
