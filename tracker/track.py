@@ -13,6 +13,8 @@ import json
 import os
 import random
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import time
 import urllib.parse
 import urllib.request
@@ -215,6 +217,63 @@ def podar(opts, max_min):
     return keep[:8], len(opts) - len(ok)
 
 
+PROVEEDORES = {
+    "google": (consulta_google, "Google Flights", 2),
+    "parallel": (consulta_parallel, "Parallel", 2),
+    "serpapi": (consulta_serpapi, "SerpApi (Google Flights)", 1),
+}
+FALLOS_SEGUIDOS = {}      # proveedor -> fallos consecutivos
+DESACTIVADOS = set()      # proveedores que se saltan el resto de la ejecución
+LOCK = threading.Lock()
+LIMITE_FALLOS = 4
+
+
+def disponibles(cfg):
+    out = []
+    for prov in cfg.get("fuentes", ["google", "parallel", "serpapi"]):
+        if prov == "parallel" and not os.environ.get("PARALLEL_API_KEY"):
+            continue
+        if prov == "serpapi" and not os.environ.get("SERPAPI_KEY"):
+            continue
+        out.append(prov)
+    return out
+
+
+def consultar_tramo(cfg, leg, dia, max_min):
+    o, dst = leg.split("-")
+    errores = []
+    for prov in disponibles(cfg):
+        if prov in DESACTIVADOS:
+            continue
+        fn, nombre, intentos = PROVEEDORES[prov]
+        for intento in range(intentos):
+            try:
+                res, url = fn(o, dst, dia)
+                with LOCK:
+                    FALLOS_SEGUIDOS[prov] = 0
+                opts, descartados = podar(res, max_min)
+                for x in opts:
+                    x["leg"] = leg
+                print(f"  ✓ {leg} {dia} [{nombre}]: {len(opts)} opciones, mín. "
+                      f"{opts[0]['price'] if opts else '—'} €", flush=True)
+                return {"status": "ok", "source": nombre, "url": url,
+                        "descartados_30h": descartados, "options": opts}
+            except Exception as e:
+                err = f"{nombre}: {type(e).__name__}: {str(e)[:150]}"
+                if intento + 1 < intentos:
+                    time.sleep(3)
+        errores.append(err)
+        with LOCK:
+            FALLOS_SEGUIDOS[prov] = FALLOS_SEGUIDOS.get(prov, 0) + 1
+            if FALLOS_SEGUIDOS[prov] >= LIMITE_FALLOS and prov not in DESACTIVADOS:
+                DESACTIVADOS.add(prov)
+                print(f"  ⚠ {nombre} falla {LIMITE_FALLOS} veces seguidas: se salta el resto de hoy. "
+                      f"Último error: {err}", flush=True)
+    error = " · ".join(errores) or "ninguna fuente disponible"
+    print(f"  ✗ {leg} {dia}: {error}", flush=True)
+    return {"status": "error", "error": error, "options": []}
+
+
 def consultar_todo(cfg):
     ida, vuelta = rango(**cfg["ida"]), rango(**cfg["vuelta"])
     internos = rango(
@@ -224,49 +283,21 @@ def consultar_todo(cfg):
     plan = {"MAD-SYD": ida, "MAD-CNS": ida, "CNS-MAD": vuelta, "SYD-MAD": vuelta,
             "SYD-CNS": internos, "CNS-SYD": internos}
     max_min = cfg["max_horas_por_trayecto"] * 60
-    legs, fallos = {}, 0
-    total = sum(len(v) for v in plan.values())
-    for leg, dias in plan.items():
-        o, dst = leg.split("-")
-        legs[leg] = {}
-        for dia in dias:
-            res, fuente, error, url = None, None, None, None
-            errores = []
-            for prov in cfg.get("fuentes", ["google", "parallel", "serpapi"]):
-                fn, nombre, intentos = {
-                    "google": (consulta_google, "Google Flights", 3),
-                    "parallel": (consulta_parallel, "Parallel", 2),
-                    "serpapi": (consulta_serpapi, "SerpApi (Google Flights)", 1),
-                }[prov]
-                if prov == "parallel" and not os.environ.get("PARALLEL_API_KEY"):
-                    continue
-                if prov == "serpapi" and not os.environ.get("SERPAPI_KEY"):
-                    continue
-                for intento in range(intentos):
-                    try:
-                        res, url = fn(o, dst, dia)
-                        fuente = nombre
-                        break
-                    except Exception as e:  # bloqueo temporal, red…
-                        err = f"{nombre}: {str(e)[:150]}"
-                        time.sleep(4 + 8 * intento)
-                if res is not None:
-                    break
-                errores.append(err)
-            error = " · ".join(errores) or "sin fuentes disponibles"
-            if res is None:
-                fallos += 1
-                legs[leg][dia] = {"status": "error", "error": error, "options": []}
-                print(f"  ✗ {leg} {dia}: {error}")
-            else:
-                opts, descartados = podar(res, max_min)
-                for x in opts:
-                    x["leg"] = leg
-                legs[leg][dia] = {"status": "ok", "source": fuente, "url": url,
-                                  "descartados_30h": descartados, "options": opts}
-                print(f"  ✓ {leg} {dia}: {len(opts)} opciones, mín. {opts[0]['price'] if opts else '—'} €")
-            time.sleep(random.uniform(2, 4))
-    return legs, fallos, total
+    tareas = [(leg, dia) for leg, dias in plan.items() for dia in dias]
+    print(f"{len(tareas)} consultas · fuentes: {', '.join(disponibles(cfg)) or 'ninguna'}", flush=True)
+    legs = {leg: {} for leg in plan}
+    with ThreadPoolExecutor(max_workers=cfg.get("consultas_simultaneas", 4)) as ex:
+        futs = {ex.submit(consultar_tramo, cfg, leg, dia, max_min): (leg, dia) for leg, dia in tareas}
+        for f in as_completed(futs):
+            leg, dia = futs[f]
+            try:
+                legs[leg][dia] = f.result()
+            except Exception as e:
+                legs[leg][dia] = {"status": "error", "error": str(e)[:200], "options": []}
+    for leg in legs:
+        legs[leg] = dict(sorted(legs[leg].items()))
+    fallos = sum(1 for v in legs.values() for x in v.values() if x["status"] != "ok")
+    return legs, fallos, len(tareas)
 
 
 # ───────────────────────── Telegram ─────────────────────────
@@ -345,7 +376,7 @@ def main():
         total = sum(len(v) for v in legs.values())
         fallos = sum(1 for v in legs.values() for x in v.values() if x["status"] != "ok")
     else:
-        print("Consultando Google Flights…")
+        print("Consultando precios…", flush=True)
         legs, fallos, total = consultar_todo(cfg)
 
     estado = load(DATA / "state.json", {})
