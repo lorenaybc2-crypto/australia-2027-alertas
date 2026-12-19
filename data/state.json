@@ -1,18 +1,18 @@
 {
- "fecha": "2026-12-18",
+ "fecha": "2026-12-19",
  "recomendada": {
   "clave": "MAD-SYD@2027-08-02T21:50@Etihad|SYD-CNS@2027-08-07T19:15@Jetstar|CNS-MAD@2027-08-10T18:00@Singapore Airlines",
   "nombre": "Sídney primero",
   "ruta": "A",
   "dias": 10,
   "noches": 6,
-  "vuelos": 1679,
-  "total": 2189,
+  "vuelos": 1678,
+  "total": 2188,
   "minutos": 3035,
-  "total_viaje": 2704,
+  "total_viaje": 2703,
   "tramos": [
    {
-    "price": 768,
+    "price": 769,
     "airlines": "Etihad",
     "dep": "2027-08-02T21:50",
     "arr": "2027-08-04T06:10",
@@ -36,7 +36,7 @@
     "leg": "SYD-CNS"
    },
    {
-    "price": 794,
+    "price": 792,
     "airlines": "Singapore Airlines",
     "dep": "2027-08-10T18:00",
     "arr": "2027-08-11T09:05",
@@ -56,13 +56,13 @@
   "ruta": "B",
   "dias": 10,
   "noches": 7,
-  "vuelos": 1508,
-  "total": 2103,
+  "vuelos": 1510,
+  "total": 2105,
   "minutos": 3390,
-  "total_viaje": 2533,
+  "total_viaje": 2535,
   "tramos": [
    {
-    "price": 951,
+    "price": 952,
     "airlines": "Etihad, Jetstar",
     "dep": "2027-08-02T10:45",
     "arr": "2027-08-03T22:25",
@@ -87,7 +87,7 @@
     "leg": "CNS-SYD"
    },
    {
-    "price": 418,
+    "price": 419,
     "airlines": "China Southern",
     "dep": "2027-08-10T14:10",
     "arr": "2027-08-11T08:00",
