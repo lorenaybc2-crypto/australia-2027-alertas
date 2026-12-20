@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-19",
+ "fecha": "2026-12-20",
  "recomendada": {
-  "clave": "MAD-SYD@2027-08-02T21:50@Etihad|SYD-CNS@2027-08-07T19:15@Jetstar|CNS-MAD@2027-08-10T18:00@Singapore Airlines",
+  "clave": "MAD-SYD@2027-08-03T21:50@Etihad|SYD-CNS@2027-08-07T19:15@Jetstar|CNS-MAD@2027-08-11T18:00@Singapore Airlines",
   "nombre": "Sídney primero",
   "ruta": "A",
   "dias": 10,
@@ -14,14 +14,14 @@
    {
     "price": 769,
     "airlines": "Etihad",
-    "dep": "2027-08-02T21:50",
-    "arr": "2027-08-04T06:10",
+    "dep": "2027-08-03T21:50",
+    "arr": "2027-08-05T06:10",
     "dur": 1460,
     "stops": 1,
     "via": [
      "AUH"
     ],
-    "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708020000&FLOW=REVENUE",
+    "book": "https://digital.etihad.com/book/search?LANGUAGE=EN&CHANNEL=DESKTOP&B_LOCATION=MAD&E_LOCATION=SYD&TRIP_TYPE=O&CABIN=E&TRAVELERS=ADT&TRIP_FLOW_TYPE=AVAILABILITY&SITE_EDITION=EN-US&DATE_1=202708030000&FLOW=REVENUE",
     "leg": "MAD-SYD"
    },
    {
@@ -38,8 +38,8 @@
    {
     "price": 792,
     "airlines": "Singapore Airlines",
-    "dep": "2027-08-10T18:00",
-    "arr": "2027-08-11T09:05",
+    "dep": "2027-08-11T18:00",
+    "arr": "2027-08-12T09:05",
     "dur": 1385,
     "stops": 1,
     "via": [
