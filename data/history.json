@@ -70,5 +70,13 @@
   "rec_total_viaje": 2715,
   "rec_total": 2200,
   "bar_total": 2169
+ },
+ {
+  "fecha": "25/12/2026",
+  "rec_vuelos": 1691,
+  "bar_vuelos": 1691,
+  "rec_total_viaje": 2716,
+  "rec_total": 2201,
+  "bar_total": 2201
  }
 ]
