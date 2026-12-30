@@ -387,7 +387,7 @@ function calcular(legs, p){
       }
     }
   }
-  out.sort((a,b)=>a.prioridad-b.prioridad || a.total-b.total || a.minutos-b.minutos);
+  out.sort((a,b)=>a.prioridad-b.prioridad || a.total-b.total || a.ruta.localeCompare(b.ruta) || a.minutos-b.minutos);
   return out;
 }
 function elegir(c, extra){

@@ -15,7 +15,9 @@ jobs:
       - name: Solo huecos y saldo gratuito
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: python3 tracker/track.py --serpapi-gratis --dry-run
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tracker/track.py --serpapi-gratis
       - name: Guardar tarifas
         run: |
           git config user.name "rastreador-vuelos"

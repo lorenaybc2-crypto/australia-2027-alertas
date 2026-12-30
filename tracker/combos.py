@@ -60,7 +60,7 @@ def calcular(legs, cfg):
                                     "total": vuelos + noche * noches,
                                     "minutos": sum(o.get("dur") or 30 * 60 for o in (o1, o2, o3)),
                                 })
-    combos.sort(key=lambda c: (c["prioridad"], c["total"], c["minutos"]))
+    combos.sort(key=lambda c: (c["prioridad"], c["total"], c["ruta"], c["minutos"]))
     return combos
 
 

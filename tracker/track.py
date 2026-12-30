@@ -417,17 +417,8 @@ def consultar_todo(cfg, anterior):
 def telegram(texto):
     token = os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("TELEGRAM_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token:
-        print("Telegram no configurado (falta TELEGRAM_BOT_TOKEN). Mensaje:\n" + texto)
-        return False
-    if not chat:
-        try:
-            with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/getUpdates", timeout=30) as r:
-                ups = json.load(r).get("result", [])
-            ids = {str(u.get("message", {}).get("chat", {}).get("id")) for u in ups if u.get("message")}
-            print("Falta TELEGRAM_CHAT_ID. Chat IDs encontrados (escríbele algo al bot primero):", ids or "ninguno")
-        except Exception as e:
-            print("No se pudo leer getUpdates:", e)
+    if not token or not chat:
+        print("::warning::Falta configurar Telegram.")
         return False
     body = urllib.parse.urlencode({"chat_id": chat, "text": texto, "parse_mode": "HTML",
                                    "disable_web_page_preview": "true"}).encode()
@@ -435,7 +426,7 @@ def telegram(texto):
         with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", body, timeout=30) as r:
             return json.load(r).get("ok", False)
     except Exception as e:
-        print("Error enviando Telegram:", e)
+        print("::warning::Telegram no confirmó el envío.", type(e).__name__)
         return False
 
 
@@ -457,20 +448,36 @@ def resumen(c, cfg):
     }
 
 
-def cambios(nombre, nuevo, viejo, cfg):
-    """Lista de motivos de alerta para una combinación."""
-    motivos = []
-    if not viejo:
-        return motivos
-    dif = nuevo["total"] - viejo["total"]
-    pct = dif / viejo["total"] * 100 if viejo["total"] else 0
-    if abs(pct) >= cfg["alerta_porcentaje"] or abs(dif) >= cfg["alerta_euros"]:
-        signo = "+" if dif >= 0 else "−"
-        motivos.append(f"{nombre}: {eur(viejo['total'])} → {eur(nuevo['total'])} por persona "
-                       f"({signo}{abs(round(dif))} €, {signo}{f'{abs(pct):.1f}'.replace('.', ',')} %)")
-    if viejo.get("clave") and viejo["clave"] != nuevo["clave"]:
-        motivos.append(f"Cambia la combinación {nombre.lower()}")
-    return motivos
+def minimo_vuelos(combos):
+    if not combos:
+        return None
+    c = min(combos, key=lambda x: (x["prioridad"], x["vuelos"], x["ruta"], x["minutos"]))
+    return {"precio": sum(t["price"] for t in c["tramos"]), "prioridad": c["prioridad"],
+            "ruta": c["nombre"], "fechas": " / ".join(fecha_corta(t["dep"]) for t in c["tramos"])}
+
+
+def cambios_vuelos(anterior, minimos, mejor, cfg):
+    """Importes de vuelos por persona. Sin hoteles ni suplementos estimados."""
+    cambios = []
+    def evaluar(nombre, antes, ahora, orden):
+        if not antes or not ahora or antes == ahora:
+            return
+        delta = ahora - antes
+        pct = delta * 100 / antes
+        if abs(pct) >= cfg["alerta_porcentaje"] or abs(delta) >= cfg["alerta_euros"]:
+            porcentaje = f"{pct:+.1f}".replace(".", ",")
+            linea = (f'{"📈" if delta > 0 else "📉"} {nombre} · {eur(antes)} → {eur(ahora)} '
+                     f'({delta:+.0f} €, {porcentaje} %)')
+            cambios.append((orden, -abs(delta), linea))
+    previo = anterior.get("minimo_vuelos")
+    if mejor and previo and previo["prioridad"] == mejor["prioridad"]:
+        evaluar(f'Mejor total · {mejor["ruta"]} · {mejor["fechas"]}', previo["precio"], mejor["precio"], 0)
+    for tramo, dias in minimos.items():
+        for dia, precio in dias.items():
+            antes = anterior.get("minimos", {}).get(tramo, {}).get(dia)
+            evaluar(f'{tramo} · {fecha_corta(dia)}', antes, precio,
+                    1 if dia.startswith(cfg["mes_prioritario"]) else 2)
+    return [x[2] for x in sorted(cambios)]
 
 
 # ───────────────────────── principal ─────────────────────────
@@ -501,7 +508,7 @@ def main():
         return
     fallos = total - frescos
 
-    estado = load(DATA / "state.json", {})
+    anterior = load(DATA / "latest.json", {})
     historial = load(DATA / "history.json", [])
     app = cfg.get("url_app") or ""
     pie = f"\n\n<a href=\"{app}\">Abrir la app</a>" if app else ""
@@ -528,30 +535,27 @@ def main():
     minimos = {leg: {dia: (x["options"][0]["price"] if x["options"] else None)
                      for dia, x in dias.items()} for leg, dias in legs.items()}
 
-    # alertas
-    motivos = []
-    if R and B:
-        motivos += cambios("RECOMENDADA", R, estado.get("recomendada"), cfg)
-        motivos += cambios("MÁS BARATA", B, estado.get("mas_barata"), cfg)
-        for nombre, c in (("recomendada", R), ("más barata", B)):
-            if c["total_viaje"] > cfg["limite_por_persona_eur"]:
-                motivos.append(f"El total de la {nombre} (≈{eur(c['total_viaje'])}) supera el límite de "
-                               f"{eur(cfg['limite_por_persona_eur'])} por persona")
-    aviso_fallos = False  # los tramos no actualizados usan su último precio; solo se avisa si no hay nada nuevo
+    mejor = minimo_vuelos(combos)
+    if "minimo_vuelos" not in anterior and anterior.get("legs"):
+        anterior["minimo_vuelos"] = minimo_vuelos(calcular(anterior["legs"], cfg))
+    motivos = cambios_vuelos(anterior, minimos, mejor, cfg)
     enviado = False
-    if (motivos or (aviso_fallos and cfg.get("avisar_si_falla_la_consulta"))) and not dry:
-        partes = ["✈️ <b>Australia 2027 · aviso de precios</b>"]
-        if motivos:
-            partes.append("\n".join("• " + m for m in motivos))
-        if R:
-            partes.append(describir(R, "RECOMENDADA", cfg) +
-                          f"\nVuelos {eur(R['vuelos'])} · vuelos+estancia {eur(R['total'])} · viaje ≈{eur(R['total_viaje'])}")
-        if B and B["clave"] != R["clave"]:
-            partes.append(describir(B, "MÁS BARATA", cfg) +
-                          f"\nVuelos {eur(B['vuelos'])} · vuelos+estancia {eur(B['total'])} · viaje ≈{eur(B['total_viaje'])}")
-        if aviso_fallos:
-            pass
-        enviado = telegram("\n\n".join(partes) + pie)
+    if motivos and not dry:
+        cabecera = "✈️ <b>Australia 2027 · cambios de precio</b>\nPor persona · sin suplementos de equipaje\n"
+        bloques = []
+        bloque = cabecera
+        for motivo in motivos:
+            if len(bloque) + len(motivo) + len(pie) > 3500:
+                bloques.append(bloque + pie)
+                bloque = cabecera
+            bloque += "\n" + motivo
+        bloques.append(bloque + pie)
+        respuestas = []
+        for n, texto in enumerate(bloques):
+            if n:
+                time.sleep(1.2)
+            respuestas.append(telegram(texto))
+        enviado = all(respuestas)
 
     # guardar
     latest = {
@@ -561,7 +565,7 @@ def main():
         "sin_precio": sum(not x.get("options") for v in legs.values() for x in v.values()),
         "recomendada": R, "mas_barata": B,
         "top": [resumen(c, cfg) for c in combos[:15]],
-        "minimos": minimos, "legs": legs,
+        "minimos": minimos, "legs": legs, "minimo_vuelos": mejor,
         "motivos_alerta": motivos, "alerta_enviada": enviado,
     }
     save(DATA / "latest.json", latest)
