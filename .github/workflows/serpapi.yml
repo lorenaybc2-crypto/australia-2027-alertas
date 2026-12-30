@@ -1,11 +1,6 @@
 name: Completar calendario con SerpApi gratis
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/serpapi.yml']
   workflow_dispatch:
-  schedule:
-    - cron: '13 15-23 30 12 *'
 permissions:
   contents: write
 concurrency:
