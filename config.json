@@ -1,8 +1,9 @@
 {
   "_ayuda": "Parámetros del rastreador diario. Edítalos en GitHub (icono del lápiz) y guarda: la próxima consulta los usará.",
   "viajeros": 2,
-  "ida": { "desde": "2027-08-01", "hasta": "2027-08-04" },
-  "vuelta": { "desde": "2027-08-10", "hasta": "2027-08-15" },
+  "ida": { "desde": "2027-07-25", "hasta": "2027-09-07" },
+  "vuelta": { "desde": "2027-07-25", "hasta": "2027-09-07" },
+  "mes_prioritario": "2027-08",
   "dias_minimos": 10,
   "dias_maximos": 14,
   "noches_minimas_por_ciudad": 2,

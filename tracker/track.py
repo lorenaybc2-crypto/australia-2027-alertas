@@ -218,8 +218,8 @@ def podar(opts, max_min):
 def plan_consultas(cfg):
     ida, vuelta = rango(**cfg["ida"]), rango(**cfg["vuelta"])
     internos = rango(
-        (date.fromisoformat(cfg["ida"]["desde"]) + timedelta(days=1)).isoformat(),
-        (date.fromisoformat(cfg["vuelta"]["hasta"]) - timedelta(days=1)).isoformat(),
+        cfg["ida"]["desde"],
+        cfg["vuelta"]["hasta"],
     )
     plan = {"MAD-SYD": ida, "MAD-CNS": ida, "CNS-MAD": vuelta, "SYD-MAD": vuelta,
             "SYD-CNS": internos, "CNS-SYD": internos}
@@ -234,7 +234,7 @@ def resultado(res, url, fuente, leg, max_min, hoy):
             "descartados_30h": descartados, "options": opts}
 
 
-def prioridad(tareas, anterior):
+def prioridad(tareas, anterior, mes="2027-08"):
     """Orden para gastar Parallel: primero los tramos de la recomendada y la más barata,
     después los que llevan más días sin actualizarse."""
     clave_combo = set()
@@ -244,7 +244,18 @@ def prioridad(tareas, anterior):
     def edad(t):
         f = anterior.get("legs", {}).get(t[0], {}).get(t[1], {}).get("fecha")
         return f or "0000-00-00"
-    return sorted(tareas, key=lambda t: (t not in clave_combo, edad(t), random.random()))
+    # Cuatro consultas del mes prioritario por cada una de las semanas exteriores.
+    # Los intentos fallidos también rotan para no bloquear otras fechas.
+    def orden(t):
+        dato = anterior.get("legs", {}).get(t[0], {}).get(t[1], {})
+        return (t not in clave_combo, dato.get("intento", edad(t)), random.random())
+    centro = sorted((t for t in tareas if t[1].startswith(mes)), key=orden)
+    resto = sorted((t for t in tareas if not t[1].startswith(mes)), key=orden)
+    plan = []
+    for i in range(max((len(centro)+3)//4, len(resto))):
+        plan.extend(centro[4*i:4*i+4])
+        plan.extend(resto[i:i+1])
+    return plan
 
 
 def consultar_todo(cfg, anterior):
@@ -253,7 +264,10 @@ def consultar_todo(cfg, anterior):
     3) Lo que siga sin precio conserva el último conocido (marcado con su fecha)."""
     hoy = datetime.now(MAD_TZ).date().isoformat()
     max_min = cfg["max_horas_por_trayecto"] * 60
-    tareas = plan_consultas(cfg)
+    mes = cfg.get("mes_prioritario", "2027-08")
+    tareas = prioridad(plan_consultas(cfg), anterior, mes)
+    intentadas = set()
+    inicio = time.monotonic()
     legs = {leg: {} for leg, _ in tareas}
     fuentes = cfg.get("fuentes", ["google", "parallel"])
     print(f"{len(tareas)} tramos · fuentes: {', '.join(fuentes)}", flush=True)
@@ -262,6 +276,10 @@ def consultar_todo(cfg, anterior):
     if "google" in fuentes:
         seguidos, limite = 0, cfg.get("google_fallos_para_parar", 8)
         for leg, dia in tareas:
+            # Reservar tiempo para la fuente secundaria, los cálculos y el guardado.
+            if time.monotonic() - inicio >= 18 * 60:
+                break
+            intentadas.add((leg, dia))
             o, d = leg.split("-")
             try:
                 res, url = consulta_google(o, d, dia)
@@ -282,10 +300,11 @@ def consultar_todo(cfg, anterior):
     if "parallel" in fuentes and os.environ.get("PARALLEL_API_KEY") and pendientes:
         tope = int(cfg.get("parallel_max_consultas_dia", 30))
         usadas = 0
-        for leg, dia in prioridad(pendientes, anterior):
-            if usadas >= tope:
+        for leg, dia in prioridad(pendientes, anterior, mes):
+            if usadas >= tope or time.monotonic() - inicio >= 26 * 60:
                 break
             o, d = leg.split("-")
+            intentadas.add((leg, dia))
             usadas += 1
             try:
                 res, url = consulta_parallel(o, d, dia)
@@ -312,7 +331,9 @@ def consultar_todo(cfg, anterior):
         if viejo and viejo.get("options"):
             legs[leg][dia] = {**viejo, "antiguo": True}
         else:
-            legs[leg][dia] = {"status": "error", "error": "sin precio todavía", "options": []}
+            legs[leg][dia] = {"status": "error", "error": "sin precio todavía", "options": [], "intento": (viejo or {}).get("intento", "0000-00-00")}
+    for leg, dia in intentadas:
+        legs[leg][dia]["intento"] = hoy
     for leg in legs:
         legs[leg] = dict(sorted(legs[leg].items()))
     sin_datos = sum(1 for v in legs.values() for x in v.values() if not x.get("options"))

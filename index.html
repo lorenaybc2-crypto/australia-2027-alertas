@@ -187,7 +187,7 @@ a{color:var(--accent)}
     <label class="f">Días máximos<input type="number" id="p-dmax" min="1"></label>
     <label class="f">€ extra por menos horas<input type="number" id="p-extra" min="0" step="10"></label>
     <label class="f">Noches mín. por ciudad<input type="number" id="p-nmin" min="0"></label>
-  </div><p class="small muted" style="margin:8px 0 0">Recomendada = la de menos horas de vuelo entre las que cuestan como mucho ese extra más que la más barata (vuelos + estancia).</p></div>
+  </div><p class="small muted" style="margin:8px 0 0">Se priorizan los viajes completos en agosto, incluida la llegada a Madrid. Recomendada = la de menos horas de vuelo entre las que cuestan como mucho ese extra más que la más barata (vuelos + estancia).</p></div>
   <h2>Precio mínimo por día <span class="small muted">(€/persona, ≤30 h)</span></h2>
   <div class="card"><div class="scroll" id="tabla-min"></div><p class="small muted" style="margin:8px 0 0">* Precio de un día anterior: ese tramo no se actualizó hoy para no gastar saldo de Parallel. Mantén el dedo o el ratón encima para ver la fecha.</p></div>
   <h2>Elige tus vuelos</h2>
@@ -360,34 +360,40 @@ let DATA = null, HIST = [], P = null, CALC = null, COMBOS = [], REC = null, BAR 
 /* ───────── combinaciones (misma lógica que tracker/combos.py) ───────── */
 const RUTAS = { A:{nombre:"Sídney primero", t:["MAD-SYD","SYD-CNS","CNS-MAD"]}, B:{nombre:"Cairns primero", t:["MAD-CNS","CNS-SYD","SYD-MAD"]} };
 function calcular(legs, p){
+  const mes = CFG.mes_prioritario || "2027-08";
+  const dia = new Map();
+  const fecha = s => {if(!dia.has(s))dia.set(s,dayN(s));return dia.get(s)};
   const out = [];
   for(const [rk, r] of Object.entries(RUTAS)){
     const [L1,L2,L3] = r.t.map(t => Object.values(legs[t]||{}));
     for(const f1 of L1) for(const o1 of f1.options||[]){
-      const a1 = dayN(o1.arr), d1 = dayN(o1.dep);
+      if(o1.dep.slice(0,10)<CFG.ida?.desde) continue;
+      const a1 = fecha(o1.arr), d1 = fecha(o1.dep);
       for(const f2 of L2) for(const o2 of f2.options||[]){
-        if(dayN(o2.dep) - a1 < p.nmin) continue;
-        const a2 = dayN(o2.arr);
+        if(fecha(o2.dep) - a1 < p.nmin) continue;
+        const a2 = fecha(o2.arr);
+        if(a2-d1+p.nmin>=p.dmax) continue;
         for(const f3 of L3) for(const o3 of f3.options||[]){
-          const dv = dayN(o3.dep);
+          if(o3.arr.slice(0,10)>CFG.vuelta?.hasta) continue;
+          const dv = fecha(o3.dep);
           if(dv - a2 < p.nmin) continue;
-          const dias = dayN(o3.arr) - d1 + 1;
+          const dias = fecha(o3.arr) - d1 + 1;
           if(dias < p.dmin || dias > p.dmax) continue;
           const noches = dv - a1, vuelos = o1.price + o2.price + p.maleta + o3.price;
-          out.push({ruta:rk, nombre:r.nombre, tramos:[o1,o2,o3], dias, noches, vuelos,
+          out.push({prioridad:o1.dep.startsWith(mes)&&o3.arr.startsWith(mes)?0:1, ruta:rk, nombre:r.nombre, tramos:[o1,o2,o3], dias, noches, vuelos,
             total: vuelos + p.noche*noches, minutos:(o1.dur||1800)+(o2.dur||1800)+(o3.dur||1800),
             nsyd: rk==="A" ? dayN(o2.dep)-a1 : dv-a2, ncns: rk==="A" ? dv-a2 : dayN(o2.dep)-a1});
         }
       }
     }
   }
-  out.sort((a,b)=>a.total-b.total || a.minutos-b.minutos);
+  out.sort((a,b)=>a.prioridad-b.prioridad || a.total-b.total || a.minutos-b.minutos);
   return out;
 }
 function elegir(c, extra){
   if(!c.length) return [null,null];
   const bar = c[0], tope = bar.total + extra;
-  const rec = c.filter(x=>x.total<=tope).sort((a,b)=>a.minutos-b.minutos || a.total-b.total)[0];
+  const rec = c.filter(x=>x.prioridad===bar.prioridad && x.total<=tope).sort((a,b)=>a.minutos-b.minutos || a.total-b.total)[0];
   return [rec, bar];
 }
 function params(){ return { dmin:+P.dmin, dmax:+P.dmax, extra:+P.extra, nmin:+P.nmin, maleta:CFG.maleta_vuelo_interno_eur, noche:CFG.estancia_por_noche_eur }; }
