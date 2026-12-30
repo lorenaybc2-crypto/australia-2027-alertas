@@ -1,0 +1,31 @@
+name: Completar calendario con SerpApi gratis
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/serpapi.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '13 15-23 30 12 *'
+permissions:
+  contents: write
+concurrency:
+  group: rastreo
+  cancel-in-progress: false
+jobs:
+  completar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Solo huecos y saldo gratuito
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python3 tracker/track.py --serpapi-gratis --dry-run
+      - name: Guardar tarifas
+        run: |
+          git config user.name "rastreador-vuelos"
+          git config user.email "rastreador@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Completar tarifas pendientes de Australia con SerpApi"
+          git push
+

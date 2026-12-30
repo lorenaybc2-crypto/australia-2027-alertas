@@ -14,6 +14,7 @@ import os
 import random
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -170,6 +171,70 @@ def consulta_parallel(origen, destino, dia):
     return out, url
 
 
+def cupo_gratis(cuenta):
+    if (str(cuenta.get("account_status", "")).lower() != "active"
+            or float(cuenta.get("plan_monthly_price", -1)) != 0
+            or not 0 < int(cuenta.get("searches_per_month", 0)) <= 250):
+        return 0
+    return max(0, min(
+        int(cuenta["plan_searches_left"]),
+        int(cuenta["total_searches_left"]),
+        250 - int(cuenta["this_month_usage"]),
+        min(50, int(cuenta["account_rate_limit_per_hour"])) - int(cuenta["this_hour_searches"])
+    ))
+
+
+def saldo_serpapi():
+    key = os.environ.get("SERPAPI_KEY", "").strip()
+    if not key:
+        raise SystemExit("Falta SERPAPI_KEY")
+    try:
+        params = urllib.parse.urlencode({"api_key": key})
+        with urllib.request.urlopen("https://serpapi.com/account.json?" + params, timeout=20) as r:
+            return cupo_gratis(json.load(r))
+    except Exception:
+        raise SystemExit("No se pudo verificar el plan gratuito. No se harán búsquedas.") from None
+
+
+def completar_serpapi(tareas, anterior, mes, legs, pendientes, intentadas, max_min, hoy, inicio):
+    def falta(t):
+        dato = anterior.get("legs", {}).get(t[0], {}).get(t[1], {})
+        return not dato.get("options") and not dato.get("serpapi_lote")
+    huecos = [t for t in tareas if falta(t)]
+    # Agrupar los seis sentidos por día. Toda la ventana de agosto va primero.
+    huecos.sort(key=lambda t: (not t[1].startswith(mes), t[1], t[0]))
+    if not huecos:
+        print("No quedan huecos pendientes de intentar.")
+        return
+    limite = min(len(huecos), saldo_serpapi())
+    print(f"Pendientes {len(huecos)}. Máximo de esta tanda {limite}.", flush=True)
+    fallos = 0
+    for leg, dia in huecos[:limite]:
+        if time.monotonic() - inicio > 1200 or fallos >= 3:
+            break
+        o, d = leg.split("-")
+        intentadas.add((leg, dia))
+        try:
+            res, url = consulta_serpapi(o, d, dia)
+            dato = resultado(res, url, "SerpApi", leg, max_min, hoy)
+            if dato["options"]:
+                legs[leg][dia] = dato
+                pendientes.remove((leg, dia))
+            print(leg, dia, len(dato["options"]), "tarifas válidas", flush=True)
+            fallos = 0
+        except urllib.error.HTTPError as ex:
+            print("SerpApi HTTP", ex.code, flush=True)
+            if ex.code in (401, 402, 403, 429):
+                intentadas.discard((leg, dia))
+                break
+            fallos += 1
+        except Exception as ex:
+            print(leg, dia, type(ex).__name__, flush=True)
+            fallos += 1
+
+
+
+
 def consulta_serpapi(origen, destino, dia):
     """Alternativa opcional (SERPAPI_KEY). Plan gratuito: unas 250 búsquedas/mes."""
     key = os.environ.get("SERPAPI_KEY")
@@ -177,14 +242,16 @@ def consulta_serpapi(origen, destino, dia):
         raise RuntimeError("sin SERPAPI_KEY")
     params = urllib.parse.urlencode({
         "engine": "google_flights", "departure_id": origen, "arrival_id": destino,
-        "outbound_date": dia, "type": 2, "currency": "EUR", "hl": "es", "api_key": key,
+        "outbound_date": dia, "type": 2, "currency": "EUR", "hl": "es", "gl": "es", "max_duration": 1799, "api_key": key.strip(),
     })
     with urllib.request.urlopen(f"https://serpapi.com/search.json?{params}", timeout=60) as r:
         js = json.load(r)
     out = []
+    if js.get("error"):
+        raise ValueError("Respuesta sin resultados")
     for f in js.get("best_flights", []) + js.get("other_flights", []):
         segs = f.get("flights") or []
-        if not segs or "price" not in f:
+        if not segs or not f.get("price") or segs[0]["departure_airport"]["time"][:10] != dia:
             continue
         out.append({
             "price": int(f["price"]),
@@ -318,17 +385,8 @@ def consultar_todo(cfg, anterior):
                 print(f"  ✗ {leg} {dia} [Parallel]: {type(e).__name__}: {str(e)[:120]}", flush=True)
         print(f"  Parallel: {usadas} consultas usadas hoy (tope {tope}).", flush=True)
 
-    if "serpapi" in fuentes and os.environ.get("SERPAPI_KEY"):
-        for leg, dia in list(pendientes):
-            o, d = leg.split("-")
-            try:
-                res, url = consulta_serpapi(o, d, dia)
-                legs[leg][dia] = resultado(res, url, "SerpApi", leg, max_min, hoy)
-                if not legs[leg][dia]["options"]:
-                    continue
-                pendientes.remove((leg, dia))
-            except Exception:
-                pass
+    if fuentes == ["serpapi"]:
+        completar_serpapi(tareas, anterior, mes, legs, pendientes, intentadas, max_min, hoy, inicio)
 
     for leg, dia in tareas:
         if (leg, dia) not in pendientes:
@@ -340,6 +398,10 @@ def consultar_todo(cfg, anterior):
             legs[leg][dia] = {**viejo, "antiguo": viejo.get("fecha") != hoy}
         else:
             legs[leg][dia] = {"status": "error", "error": "sin precio todavía", "options": [], "intento": (viejo or {}).get("intento", "0000-00-00")}
+    for leg, dia in pendientes:
+        viejo = anterior.get("legs", {}).get(leg, {}).get(dia, {})
+        if viejo.get("serpapi_lote") or (fuentes == ["serpapi"] and (leg,dia) in intentadas):
+            legs[leg][dia]["serpapi_lote"] = True
     for leg, dia in intentadas:
         legs[leg][dia]["intento"] = marca
     for leg, dia in tareas:
@@ -415,6 +477,11 @@ def cambios(nombre, nuevo, viejo, cfg):
 def main():
     cfg = load(ROOT / "config.json", {})
     hoy = datetime.now(MAD_TZ)
+    gratis = "--serpapi-gratis" in sys.argv
+    if gratis:
+        if hoy.date() > date.fromisoformat(cfg["vuelta"]["hasta"]):
+            return
+        cfg["fuentes"] = ["serpapi"]
     if "--test-telegram" in sys.argv:
         ok = telegram("✅ <b>Australia 2027</b>: las alertas de Telegram funcionan.")
         print("Enviado" if ok else "No enviado")
@@ -429,6 +496,9 @@ def main():
     else:
         print("Consultando precios…", flush=True)
         legs, frescos, total = consultar_todo(cfg, load(DATA / "latest.json", {}))
+    if gratis and not frescos:
+        print("Sin tarifas nuevas. Se conserva el calendario.")
+        return
     fallos = total - frescos
 
     estado = load(DATA / "state.json", {})
@@ -495,7 +565,7 @@ def main():
         "motivos_alerta": motivos, "alerta_enviada": enviado,
     }
     save(DATA / "latest.json", latest)
-    if R and B:
+    if R and B and not gratis:
         save(DATA / "state.json", {"fecha": hoy.date().isoformat(), "recomendada": R, "mas_barata": B})
         fila = {"fecha": hoy.strftime("%d/%m/%Y"), "rec_vuelos": R["vuelos"], "bar_vuelos": B["vuelos"],
                 "rec_total_viaje": R["total_viaje"], "rec_total": R["total"], "bar_total": B["total"]}
