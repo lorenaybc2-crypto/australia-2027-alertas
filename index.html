@@ -636,7 +636,8 @@ function renderAjustes(){
   $("#ajustes-info").innerHTML = `
     <p style="margin-top:0">El rastreador consulta Google Flights cada mañana en GitHub, guarda los precios aquí y te avisa por Telegram si el total sube o baja ≥${CFG.alerta_porcentaje??5} % o ≥${CFG.alerta_euros??50} €/persona, si cambia la combinación o si el viaje supera ${eur(CFG.limite_por_persona_eur)}.</p>
     <div class="kv"><span>Última consulta</span><b>${DATA?.actualizado?`${fd(DATA.actualizado)} ${ft(DATA.actualizado)}`:"—"}</b></div>
-    <div class="kv"><span>Tramos actualizados hoy</span><b>${DATA?.consultas?`${DATA.nuevos ?? (DATA.consultas-DATA.fallos)} de ${DATA.consultas}`:"—"}</b></div>
+    ${DATA?.intentadas!=null?`<div class="kv"><span>Consultas pendientes</span><b>${DATA.consultas-DATA.intentadas}</b></div><div class="kv"><span>Consultadas sin tarifa nueva</span><b>${DATA.intentadas-DATA.nuevos}</b></div><div class="kv"><span>Sin precio guardado</span><b>${DATA.sin_precio}</b></div>`:""}
+    <div class="kv"><span>Actualizados en el último rastreo</span><b>${DATA?.consultas?`${DATA.nuevos ?? (DATA.consultas-DATA.fallos)} de ${DATA.consultas}`:"—"}</b></div>
     <div class="kv"><span>Ventana ida / vuelta</span><b>${CFG.ida?`${fd(CFG.ida.desde)}–${fd(CFG.ida.hasta)} / ${fd(CFG.vuelta.desde)}–${fd(CFG.vuelta.hasta)}`:"—"}</b></div>
     ${r?`<div class="btns"><a class="btn sm" href="${r}/actions/workflows/rastreo.yml" target="_blank" rel="noopener">Consultar ahora (Run workflow)</a><a class="btn sm" href="${r}/edit/main/config.json" target="_blank" rel="noopener">Cambiar fechas y límites</a></div>`
        :`<p class="muted">Para cambiar fechas, límites o umbrales del rastreador, edita <code>config.json</code> en GitHub.</p>`}`;

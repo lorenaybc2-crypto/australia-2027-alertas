@@ -143,7 +143,7 @@ def consulta_parallel(origen, destino, dia):
         raise RuntimeError("sin PARALLEL_API_KEY")
     from parallel import Parallel
 
-    res = Parallel(api_key=key).flights.search(
+    res = Parallel(api_key=key, timeout=30, max_retries=0).flights.search(
         origins=[origen], destinations=[destino], departure_date=dia,
         adults=1, cabin="economy", currency="EUR", sort="price",
         advanced_settings={"max_results": 15},
@@ -235,26 +235,24 @@ def resultado(res, url, fuente, leg, max_min, hoy):
 
 
 def prioridad(tareas, anterior, mes="2027-08"):
-    """Orden para gastar Parallel: primero los tramos de la recomendada y la más barata,
-    después los que llevan más días sin actualizarse."""
-    clave_combo = set()
-    for k in ("recomendada", "mas_barata"):
-        for o in (anterior.get(k) or {}).get("tramos", []):
-            clave_combo.add((o["leg"], o["dep"][:10]))
-    def edad(t):
-        f = anterior.get("legs", {}).get(t[0], {}).get(t[1], {}).get("fecha")
-        return f or "0000-00-00"
-    # Cuatro consultas del mes prioritario por cada una de las semanas exteriores.
-    # Los intentos fallidos también rotan para no bloquear otras fechas.
+    """Cubrir huecos, después rotar tarifas por antigüedad. Agosto tiene prioridad."""
     def orden(t):
+        tramo, dia = t
+        dato = anterior.get("legs", {}).get(tramo, {}).get(dia, {})
+        ultima = dato.get("intento") or dato.get("fecha") or "0000-00-00"
+        # Una fecha fallida no debe impedir que se prueben fechas todavía sin consultar.
+        return (ultima, dia, tramo)
+    grupos = [[], []]
+    for t in tareas:
         dato = anterior.get("legs", {}).get(t[0], {}).get(t[1], {})
-        return (t not in clave_combo, dato.get("intento", edad(t)), random.random())
-    centro = sorted((t for t in tareas if t[1].startswith(mes)), key=orden)
-    resto = sorted((t for t in tareas if not t[1].startswith(mes)), key=orden)
+        grupos[int(bool(dato.get("options")))].append(t)
     plan = []
-    for i in range(max((len(centro)+3)//4, len(resto))):
-        plan.extend(centro[4*i:4*i+4])
-        plan.extend(resto[i:i+1])
+    for grupo in grupos:
+        centro = sorted((t for t in grupo if t[1].startswith(mes)), key=orden)
+        resto = sorted((t for t in grupo if not t[1].startswith(mes)), key=orden)
+        for i in range(max((len(centro)+3)//4, len(resto))):
+            plan.extend(centro[4*i:4*i+4])
+            plan.extend(resto[i:i+1])
     return plan
 
 
@@ -263,6 +261,7 @@ def consultar_todo(cfg, anterior):
     2) Parallel solo para lo que falte, con tope diario (30 → el saldo dura unos 4 meses).
     3) Lo que siga sin precio conserva el último conocido (marcado con su fecha)."""
     hoy = datetime.now(MAD_TZ).date().isoformat()
+    marca = datetime.now(MAD_TZ).isoformat(timespec="minutes")
     max_min = cfg["max_horas_por_trayecto"] * 60
     mes = cfg.get("mes_prioritario", "2027-08")
     tareas = prioridad(plan_consultas(cfg), anterior, mes)
@@ -284,6 +283,8 @@ def consultar_todo(cfg, anterior):
             try:
                 res, url = consulta_google(o, d, dia)
                 legs[leg][dia] = resultado(res, url, "Google Flights", leg, max_min, hoy)
+                if not legs[leg][dia]["options"]:
+                    raise ValueError("Sin vuelo compatible")
                 pendientes.remove((leg, dia))
                 seguidos = 0
                 print(f"  ✓ {leg} {dia} [Google]: mín. {legs[leg][dia]['options'][0]['price'] if legs[leg][dia]['options'] else '—'} €", flush=True)
@@ -309,6 +310,8 @@ def consultar_todo(cfg, anterior):
             try:
                 res, url = consulta_parallel(o, d, dia)
                 legs[leg][dia] = resultado(res, url, "Parallel", leg, max_min, hoy)
+                if not legs[leg][dia]["options"]:
+                    continue
                 pendientes.remove((leg, dia))
                 print(f"  ✓ {leg} {dia} [Parallel]: mín. {legs[leg][dia]['options'][0]['price'] if legs[leg][dia]['options'] else '—'} €", flush=True)
             except Exception as e:
@@ -321,19 +324,26 @@ def consultar_todo(cfg, anterior):
             try:
                 res, url = consulta_serpapi(o, d, dia)
                 legs[leg][dia] = resultado(res, url, "SerpApi", leg, max_min, hoy)
+                if not legs[leg][dia]["options"]:
+                    continue
                 pendientes.remove((leg, dia))
             except Exception:
                 pass
 
+    for leg, dia in tareas:
+        if (leg, dia) not in pendientes:
+            legs[leg][dia]["consultado"] = marca
     frescos = len(tareas) - len(pendientes)
     for leg, dia in pendientes:  # conservar el último precio conocido
         viejo = anterior.get("legs", {}).get(leg, {}).get(dia)
         if viejo and viejo.get("options"):
-            legs[leg][dia] = {**viejo, "antiguo": True}
+            legs[leg][dia] = {**viejo, "antiguo": viejo.get("fecha") != hoy}
         else:
             legs[leg][dia] = {"status": "error", "error": "sin precio todavía", "options": [], "intento": (viejo or {}).get("intento", "0000-00-00")}
     for leg, dia in intentadas:
-        legs[leg][dia]["intento"] = hoy
+        legs[leg][dia]["intento"] = marca
+    for leg, dia in tareas:
+        legs[leg][dia]["intentada"] = (leg, dia) in intentadas
     for leg in legs:
         legs[leg] = dict(sorted(legs[leg].items()))
     sin_datos = sum(1 for v in legs.values() for x in v.values() if not x.get("options"))
@@ -477,6 +487,8 @@ def main():
     latest = {
         "actualizado": hoy.isoformat(timespec="minutes"),
         "consultas": total, "fallos": fallos, "nuevos": frescos,
+        "intentadas": sum(bool(x.get("intentada")) for v in legs.values() for x in v.values()),
+        "sin_precio": sum(not x.get("options") for v in legs.values() for x in v.values()),
         "recomendada": R, "mas_barata": B,
         "top": [resumen(c, cfg) for c in combos[:15]],
         "minimos": minimos, "legs": legs,
