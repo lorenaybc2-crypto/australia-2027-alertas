@@ -1,6 +1,11 @@
 name: Completar calendario con SerpApi gratis
 on:
   workflow_dispatch:
+    inputs:
+      solo_agosto:
+        description: "Solo huecos de agosto (máximo 25)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -14,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Solo huecos y saldo gratuito
         env:
+          SOLO_AGOSTO: ${{ inputs.solo_agosto }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

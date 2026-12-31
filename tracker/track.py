@@ -201,6 +201,8 @@ def completar_serpapi(tareas, anterior, mes, legs, pendientes, intentadas, max_m
         dato = anterior.get("legs", {}).get(t[0], {}).get(t[1], {})
         return not dato.get("options") and not dato.get("serpapi_lote")
     huecos = [t for t in tareas if falta(t)]
+    if os.environ.get("SOLO_AGOSTO", "").lower() == "true":
+        huecos = sorted(t for t in huecos if t[1].startswith("2027-08-"))[:25]
     # Agrupar los seis sentidos por día. Toda la ventana de agosto va primero.
     huecos.sort(key=lambda t: (not t[1].startswith(mes), t[1], t[0]))
     if not huecos:
